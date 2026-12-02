@@ -360,6 +360,8 @@
     .code-box > b { display:block; font:800 26px ui-monospace,monospace; letter-spacing:2px; color:var(--ink); margin:6px 0 10px; }
     .code-box button { border:0; border-radius:10px; padding:10px 16px; background:var(--ink); color:#fff; font-weight:800; font-size:13px; }
     .code-box p { font-size:12px !important; margin:10px auto 0 !important; }
+    .qs-dots { display:inline-flex; gap:3px; margin-left:6px; vertical-align:middle; }
+    .qs-dots i { width:11px; height:11px; border-radius:50%; border:1px solid rgba(0,0,0,.12); }
     .config-warning { background:#FFF4E5; border:1px solid #FFD9A0; color:#7A4A00; border-radius:12px; padding:12px 14px; font-size:12px; margin-top:16px; display:none; }
   </style>
 </head>
@@ -443,13 +445,13 @@
       <!-- ===== Langkah 3 ===== -->
       <section class="step" data-step="2">
         <div class="step-head"><h2>Preferensi visual</h2><p class="sub">Pilih gaya dan warna yang kamu sukai. Seluruh bagian ini opsional, Portoku bisa membantu menentukan konsepnya.</p></div>
-        <div class="field"><span class="field-label">Gaya desain website</span>
+        <div class="field"><span class="field-label">Gaya cepat</span><div class="hint" style="margin:-4px 0 10px">Sekali klik langsung mengatur tata letak, huruf, dan warna. Masing-masing tetap bisa kamu ubah di bawah.</div>
           <div class="choice-grid">
-            <label class="choice"><input type="radio" name="designStyle" value="Minimalis profesional" checked><span><strong>Minimalis profesional</strong><small>Bersih, elegan, fokus pada konten.</small></span></label>
-            <label class="choice"><input type="radio" name="designStyle" value="Modern kreatif"><span><strong>Modern kreatif</strong><small>Dinamis untuk desainer dan kreator.</small></span></label>
-            <label class="choice"><input type="radio" name="designStyle" value="Elegan premium"><span><strong>Elegan premium</strong><small>Eksklusif dengan tipografi kuat.</small></span></label>
-            <label class="choice"><input type="radio" name="designStyle" value="Dark modern"><span><strong>Dark modern</strong><small>Latar gelap dengan kontras tegas.</small></span></label>
-            <label class="choice"><input type="radio" name="designStyle" value="Rekomendasi Portoku"><span><strong>Rekomendasikan untuk saya</strong><small>Portoku menentukan arah visual.</small></span></label>
+            <label class="choice"><input type="radio" name="designStyle" value="Minimalis profesional" checked><span><strong>Minimalis profesional <span class="qs-dots"><i style="background:#F8FCFF"></i><i style="background:#1558D6"></i><i style="background:#C6F36B"></i></span></strong><small>Bersih & fokus konten · Split Klasik, Sans Serif</small></span></label>
+            <label class="choice"><input type="radio" name="designStyle" value="Modern kreatif"><span><strong>Modern kreatif <span class="qs-dots"><i style="background:#0F172A"></i><i style="background:#38BDF8"></i><i style="background:#F472B6"></i></span></strong><small>Dinamis untuk kreator · Bento Grid, Display</small></span></label>
+            <label class="choice"><input type="radio" name="designStyle" value="Elegan premium"><span><strong>Elegan premium <span class="qs-dots"><i style="background:#FAF7F2"></i><i style="background:#7C4A2D"></i><i style="background:#D6C2A1"></i></span></strong><small>Hangat & berkelas · Panggung Tengah, Serif</small></span></label>
+            <label class="choice"><input type="radio" name="designStyle" value="Dark modern"><span><strong>Dark modern <span class="qs-dots"><i style="background:#111827"></i><i style="background:#F8FAFC"></i><i style="background:#22D3EE"></i></span></strong><small>Gelap & tegas · Editorial Foto Penuh, Sans Serif</small></span></label>
+            <label class="choice"><input type="radio" name="designStyle" value="Rekomendasi Portoku"><span><strong>Rekomendasikan untuk saya</strong><small>Tim Portoku yang menentukan arah visualnya.</small></span></label>
           </div>
         </div>
         <div class="field"><span class="field-label">Tata letak halaman</span>
@@ -565,6 +567,6 @@
     <div class="footer">PORTOKU.PRO · YOUR STORY, PROFESSIONALLY PRESENTED</div>
   </main>
 
-  <script src="form.js?v=20261203f"></script>
+  <script src="form.js?v=20261203g"></script>
 </body>
 </html>

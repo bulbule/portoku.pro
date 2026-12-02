@@ -28,6 +28,13 @@ const PRESETS = [
   ["Lavender", "#F5F3FF", "#6D28D9", "#C4B5FD"],
   ["Mocha", "#FAF7F2", "#7C4A2D", "#D6C2A1"]
 ];
+// Gaya cepat: [tata letak, huruf, background, pendamping (tombol), aksen]
+const QUICK_STYLES = {
+  "Minimalis profesional": ["Split Klasik", "Sans Serif", "#F8FCFF", "#1558D6", "#C6F36B"],
+  "Modern kreatif": ["Bento Grid", "Display / Decorative", "#0F172A", "#38BDF8", "#F472B6"],
+  "Elegan premium": ["Panggung Tengah", "Serif", "#FAF7F2", "#7C4A2D", "#D6C2A1"],
+  "Dark modern": ["Editorial Foto Penuh", "Sans Serif", "#111827", "#F8FAFC", "#22D3EE"]
+};
 const STEP_INFO = [
   ["Profil", "±1 menit", "Santai, cuma butuh sekitar 3 menit ✨"],
   ["Pengalaman", "±1 menit", "Mantap! Ceritakan perjalananmu 💼"],
@@ -692,6 +699,17 @@ el("codeCopy").addEventListener("click", () => {
   const done = () => { el("codeCopy").lastChild.textContent = "ID tersalin!"; };
   if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, () => {});
 });
+
+/* ---------- gaya cepat ---------- */
+function applyQuickStyle(name) {
+  const q = QUICK_STYLES[name];
+  if (!q) return;                               // "Rekomendasikan untuk saya" tidak mengubah apa pun
+  setRadio("layout", q[0]);
+  setRadio("fontStyle", q[1]);
+  [["backgroundColor", q[2]], ["secondaryColor", q[3]], ["accentColor", q[4]]].forEach(([id, hex]) => { el(id).value = hex.toLowerCase(); updateColorUI(id); });
+  updatePreview();
+}
+document.querySelectorAll('input[name="designStyle"]').forEach(r => r.addEventListener("change", () => applyQuickStyle(r.value)));
 
 /* ---------- preview mengambang (HP), konfeti, penghitung ---------- */
 function setPreviewOpen(open) {

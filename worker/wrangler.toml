@@ -1,11 +1,10 @@
 name = "portoku-multisite"
 main = "src/index.js"
 compatibility_date = "2026-12-02"
-workers_dev = true
+workers_dev = false
 
-# Attach routes only after the Cloudflare zone is active and DNS is proxied.
-# Root domain and all customer subdomains are handled by this Worker.
+# Route only customer subdomains through the Worker.
+# Keep portoku.pro and www.portoku.pro on the existing GitHub Pages site.
 routes = [
-  { pattern = "portoku.pro/*", zone_name = "portoku.pro" },
   { pattern = "*.portoku.pro/*", zone_name = "portoku.pro" }
 ]

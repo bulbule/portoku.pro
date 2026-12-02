@@ -32,7 +32,7 @@ const PRESETS = [
 const QUICK_STYLES = {
   "Minimalis profesional": ["Split Klasik", "Sans Serif", "#F8FCFF", "#1558D6", "#C6F36B"],
   "Modern kreatif": ["Bento Grid", "Display / Decorative", "#0F172A", "#38BDF8", "#F472B6"],
-  "Elegan premium": ["Panggung Tengah", "Serif", "#FAF7F2", "#7C4A2D", "#D6C2A1"],
+  "Elegan premium": ["Panggung Tengah", "Serif", "#F5EDE3", "#7B1E2E", "#FFFFFF"],     // krem, burgundy, putih
   "Dark modern": ["Editorial Foto Penuh", "Sans Serif", "#111827", "#F8FAFC", "#22D3EE"]
 };
 const STEP_INFO = [

@@ -12,8 +12,13 @@ const CONFIG = {
   IMAGE_MAX_SIDE: 2200,        // sisi terpanjang foto setelah dikecilkan (px)
   IMAGE_COMPRESS_ABOVE: 1.2 * 1024 * 1024,
   // Gambar QRIS donasi. Upload file-nya ke repo di assets/qris.png (boleh .jpg, ubah di sini).
-  QRIS_IMAGE: "../assets/qris.png"
+  QRIS_IMAGE: "../assets/qris.png",
+  // Penghapus background (MediaPipe, berjalan di perangkat customer)
+  SEG_CDN: "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14",
+  SEG_MODEL: "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite",
+  CUTOUT_MAX_SIDE: 1600
 };
+const LAYOUTS = { "Split Klasik": "split", "Panggung Tengah": "center", "Editorial Foto Penuh": "editorial", "Bento Grid": "bento" };
 
 // Font per jenis: judul (h) dan teks isi (b). Nama font tidak ditampilkan ke customer.
 const SANS = "'Plus Jakarta Sans',system-ui,sans-serif";
@@ -113,6 +118,8 @@ function readableText(hex) {
   return (0.299 * r + 0.587 * g + 0.114 * b) > 155 ? "#17231B" : "#FFFFFF";
 }
 let photoUrl = null;
+let cutoutFile = null;                 // PNG tanpa background
+let cutoutUrl = null;
 function initials(name) {
   const parts = name.trim().split(/\s+/).filter(Boolean);
   if (!parts.length) return "NK";
@@ -124,6 +131,12 @@ function updatePreview() {
   const name = val("name") || "Nama Kamu";
   const bio = val("bio") || "Deskripsi singkat tentang dirimu akan tampil di sini.";
   const site = el("lpSite");
+  site.className = "lp-site lay-" + (LAYOUTS[checkedRadio("layout")] || "split") +
+    (el("glassEffect").checked ? " glass" : "") + (cutoutFile && el("removeBg").checked ? " cutout" : "");
+  site.style.setProperty("--acc", accent);
+  site.style.setProperty("--sec", secondary);
+  const chips = val("skills").split(/[,\n;]+/).map(x => x.trim()).filter(Boolean).slice(0, 4);
+  el("lpChips").innerHTML = (chips.length ? chips : [checkedRadio("designStyle") || "Portofolio"]).map(c => "<span>" + escapeHtml(c.slice(0, 28)) + "</span>").join("");
   site.style.background = bg;
   site.style.color = readableText(bg);
   site.style.fontFamily = font.b;
@@ -145,8 +158,80 @@ function setPreviewPhoto() {
   const file = el("profilePhoto").files[0];
   if (photoUrl) { URL.revokeObjectURL(photoUrl); photoUrl = null; }
   const img = el("lpImg");
-  if (file && isImage(file)) { photoUrl = URL.createObjectURL(file); img.src = photoUrl; img.hidden = false; }
+  if (cutoutFile && el("removeBg").checked && cutoutUrl) { img.src = cutoutUrl; img.hidden = false; }
+  else if (file && isImage(file)) { photoUrl = URL.createObjectURL(file); img.src = photoUrl; img.hidden = false; }
   else { img.removeAttribute("src"); img.hidden = true; }
+  el("lpInitials").hidden = !img.hidden;
+  updatePreview();
+}
+
+/* ---------- hapus background otomatis ---------- */
+let segmenterPromise = null;
+function getSegmenter() {
+  if (!segmenterPromise) {
+    segmenterPromise = (async () => {
+      const m = await import(CONFIG.SEG_CDN + "/vision_bundle.mjs");
+      const vision = await m.FilesetResolver.forVisionTasks(CONFIG.SEG_CDN + "/wasm");
+      return m.ImageSegmenter.createFromOptions(vision, {
+        baseOptions: { modelAssetPath: CONFIG.SEG_MODEL, delegate: "CPU" },
+        runningMode: "IMAGE", outputCategoryMask: false, outputConfidenceMasks: true
+      });
+    })();
+    segmenterPromise.catch(() => { segmenterPromise = null; });
+  }
+  return segmenterPromise;
+}
+async function makeCutout(file) {
+  const bitmap = await createImageBitmap(file);
+  const scale = Math.min(1, CONFIG.CUTOUT_MAX_SIDE / Math.max(bitmap.width, bitmap.height));
+  const w = Math.round(bitmap.width * scale), h = Math.round(bitmap.height * scale);
+  const canvas = document.createElement("canvas");
+  canvas.width = w; canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  ctx.drawImage(bitmap, 0, 0, w, h);
+  const segmenter = await getSegmenter();
+  const result = segmenter.segment(canvas);
+  const mask = result.confidenceMasks[0];
+  const conf = mask.getAsFloat32Array();
+  const mw = mask.width, mh = mask.height;
+  const data = ctx.getImageData(0, 0, w, h);
+  let kept = 0;
+  for (let y = 0; y < h; y++) {
+    const my = Math.min(mh - 1, Math.floor(y * mh / h));
+    for (let x = 0; x < w; x++) {
+      const c = conf[my * mw + Math.min(mw - 1, Math.floor(x * mw / w))];
+      const a = Math.max(0, Math.min(1, (c - 0.35) / 0.3));   // pinggiran halus
+      data.data[(y * w + x) * 4 + 3] = Math.round(a * 255);
+      if (a > 0.5) kept++;
+    }
+  }
+  result.confidenceMasks.forEach(m => m.close && m.close());
+  if (kept < w * h * 0.03) throw new Error("Tidak ada orang yang terdeteksi di foto ini.");
+  ctx.putImageData(data, 0, 0);
+  const blob = await new Promise(res => canvas.toBlob(res, "image/png"));
+  return new File([blob], file.name.replace(/\.[^.]+$/, "") + "-tanpa-bg.png", { type: "image/png" });
+}
+async function updateCutout() {
+  const box = el("nobgStatus");
+  if (cutoutUrl) { URL.revokeObjectURL(cutoutUrl); cutoutUrl = null; }
+  cutoutFile = null;
+  const file = el("profilePhoto").files[0];
+  if (!el("removeBg").checked) { box.textContent = ""; box.className = "hint"; setPreviewPhoto(); return; }
+  if (!file || !isImage(file)) { box.className = "hint"; box.textContent = "Pilih foto profil dulu, background-nya akan dihapus otomatis."; setPreviewPhoto(); return; }
+  box.className = "hint"; box.textContent = "Menghapus background… (pertama kali butuh beberapa detik)";
+  try {
+    const out = await makeCutout(file);
+    if (el("profilePhoto").files[0] !== file || !el("removeBg").checked) return;   // pilihan berubah saat proses
+    cutoutFile = out;
+    cutoutUrl = URL.createObjectURL(out);
+    box.className = "hint ok"; box.textContent = "Background berhasil dihapus. Lihat hasilnya di preview di bawah.";
+  } catch (e) {
+    el("removeBg").checked = false;
+    box.className = "hint err";
+    box.textContent = "Background belum bisa dihapus: " + (e.message || "coba foto lain") + " Foto asli tetap dipakai.";
+  }
+  setPreviewPhoto();
+  checkFilesNow();
 }
 
 /* ---------- media sosial (banyak link) ---------- */
@@ -260,12 +345,14 @@ function renderSummary() {
     ["Media sosial", socials.length ? socials.map(s => s.platform + "\n" + s.url).join("\n\n") : "—"],
     ["Donasi", donationLabel()],
     ["Gaya desain", checkedRadio("designStyle") || "Rekomendasi Portoku"],
+    ["Tata letak", checkedRadio("layout") || "Split Klasik"],
     ["Jenis huruf", checkedRadio("fontStyle") || "Sans Serif"],
+    ["Efek kaca", el("glassEffect").checked ? (isDonor() ? "Ya (donatur)" : "Dipilih, aktif kalau kamu berdonasi") : "Tidak"],
     ["Background", el("backgroundColor").value.toUpperCase()],
     ["Warna pendamping", el("secondaryColor").value.toUpperCase()],
     ["Warna aksen", el("accentColor").value.toUpperCase()],
     ["Catatan desain", val("designNotes") || "—"],
-    ["Foto profil", el("profilePhoto").files[0] ? el("profilePhoto").files[0].name : "Tidak ada"],
+    ["Foto profil", el("profilePhoto").files[0] ? el("profilePhoto").files[0].name + (cutoutFile && el("removeBg").checked ? " + versi tanpa background" : "") : "Tidak ada"],
     ["Berkas pendukung", el("referenceFiles").files.length ? Array.from(el("referenceFiles").files).map(f => f.name).join(", ") : "Tidak ada"],
     ["Bukti donasi", el("donationProof").files[0] ? el("donationProof").files[0].name : "Tidak ada"]
   ];
@@ -294,6 +381,9 @@ function getFormData() {
     // Kolom "Paket" di sheet sekarang berisi status donasi.
     packageName: isDonor() ? "Donatur (prioritas)" : "Gratis",
     fontStyle: checkedRadio("fontStyle") || "Sans Serif",
+    layout: checkedRadio("layout") || "Split Klasik",
+    glassEffect: el("glassEffect").checked && isDonor() ? "Ya" : "Tidak",
+    removeBg: cutoutFile && el("removeBg").checked ? "Ya" : "Tidak",
     donation: isDonor() ? "Ya" : "Tidak",
     designStyle: checkedRadio("designStyle") || "Rekomendasi Portoku",
     backgroundColor: el("backgroundColor").value.toUpperCase(),
@@ -312,6 +402,7 @@ function selectedFiles() {
   const photo = el("profilePhoto").files[0];
   if (photo) files.push({ file: photo, category: "Foto profil" });
   Array.from(el("referenceFiles").files).forEach(f => files.push({ file: f, category: "Berkas pendukung" }));
+  if (cutoutFile && el("removeBg").checked) files.push({ file: cutoutFile, category: "Foto tanpa background", keepPng: true });
   const proof = el("donationProof").files[0];
   if (proof) files.push({ file: proof, category: "Bukti donasi" });
   return files;
@@ -422,7 +513,7 @@ async function submitAll(event) {
     for (let i = uploadedCount; i < files.length; i++) {
       const item = files[i];
       showStatus("Menyiapkan berkas " + (i + 1) + " dari " + files.length + ": " + item.file.name, "info");
-      const ready = await prepareFile(item.file);
+      const ready = item.keepPng ? item.file : await prepareFile(item.file);
       if (ready.size > CONFIG.MAX_BYTES) throw new Error('File "' + item.file.name + '" masih lebih dari 5 MB setelah dikecilkan.');
       showStatus("Mengunggah berkas " + (i + 1) + " dari " + files.length + ": " + ready.name, "info");
       const base64 = await readFileAsBase64(ready);
@@ -487,6 +578,8 @@ function fillForm(d) {
   }
   setRadio("designStyle", d.designStyle);
   setRadio("fontStyle", d.fontStyle || "Sans Serif");
+  setRadio("layout", d.layout || "Split Klasik");
+  el("glassEffect").checked = d.glassEffect === "Ya";
   setRadio("donation", d.donation === "Ya" ? "Donatur" : "Gratis");
   el("proofField").classList.toggle("show", d.donation === "Ya");
   [["backgroundColor", d.backgroundColor], ["secondaryColor", d.secondaryColor], ["accentColor", d.accentColor]].forEach(([id, hex]) => {
@@ -555,7 +648,11 @@ el("referenceFiles").addEventListener("change", () => { renderFileList("referenc
 ["name", "slug", "profession", "bio"].forEach(id => el(id).addEventListener("input", updatePreview));
 el("profession").addEventListener("change", updatePreview);
 document.querySelectorAll('input[name="fontStyle"]').forEach(r => r.addEventListener("change", updatePreview));
-el("profilePhoto").addEventListener("change", setPreviewPhoto);
+el("profilePhoto").addEventListener("change", () => { setPreviewPhoto(); if (el("removeBg").checked) updateCutout(); });
+el("removeBg").addEventListener("change", updateCutout);
+el("glassEffect").addEventListener("change", updatePreview);
+el("skills").addEventListener("input", updatePreview);
+document.querySelectorAll('input[name="layout"], input[name="designStyle"]').forEach(r => r.addEventListener("change", updatePreview));
 document.querySelectorAll('input[name="donation"]').forEach(r => r.addEventListener("change", () => {
   el("proofField").classList.toggle("show", checkedRadio("donation") === "Donatur");
   renderSummary();

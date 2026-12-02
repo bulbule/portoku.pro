@@ -146,6 +146,83 @@
     .success .actions { justify-content:center; flex-wrap:wrap; }
     .success a.btn { text-decoration:none; display:inline-block; text-align:center; flex:0 1 auto; }
     .btn-wa { background:#25D366; color:#fff; }
+    /* ===== tata letak, efek kaca, hapus background ===== */
+    .layout-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    .layout-choice { position:relative; display:block; border:1px solid var(--line); border-radius:14px; padding:10px; cursor:pointer; background:#fff; transition:border .15s,box-shadow .15s; }
+    .layout-choice input { position:absolute; opacity:0; pointer-events:none; }
+    .layout-choice svg { display:block; width:100%; height:auto; border-radius:9px; margin-bottom:9px; }
+    .layout-choice strong { display:block; font-size:13px; color:var(--forest); }
+    .layout-choice small { display:block; font-size:11px; color:var(--muted); line-height:1.45; margin-top:2px; }
+    .layout-choice:has(input:checked) { border-color:#2389E8; background:linear-gradient(135deg,#F0FAFF,#F7FFE7); box-shadow:inset 0 0 0 1px #2389E8,0 5px 18px rgba(35,137,232,.08); }
+    .layout-choice:has(input:focus-visible) { outline:2px solid #2389E8; outline-offset:2px; }
+    .glass-toggle { position:relative; display:flex; align-items:center; gap:14px; padding:16px; border-radius:16px; cursor:pointer; overflow:hidden; isolation:isolate; border:1px solid rgba(255,255,255,.7); background:rgba(255,255,255,.45); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); box-shadow:0 8px 30px rgba(35,137,232,.12), inset 0 1px 0 rgba(255,255,255,.9); }
+    .glass-toggle::before { content:""; position:absolute; z-index:-1; inset:-40% -10% auto auto; width:170px; height:170px; border-radius:50%; background:radial-gradient(circle,#53DAFF88,transparent 65%); }
+    .glass-toggle::after { content:""; position:absolute; z-index:-1; left:-30px; bottom:-60px; width:160px; height:160px; border-radius:50%; background:radial-gradient(circle,#C6F36B99,transparent 65%); }
+    .glass-toggle input { width:20px; height:20px; accent-color:#1558D6; flex:none; }
+    .glass-toggle strong { display:block; font-size:14px; color:var(--ink); }
+    .glass-toggle small { display:block; font-size:12px; color:#4A6378; line-height:1.5; margin-top:2px; }
+    .gt-badge { margin-left:auto; flex:none; font-size:10px; font-weight:800; letter-spacing:.8px; text-transform:uppercase; color:#2F4A05; background:var(--lime); padding:5px 10px; border-radius:99px; }
+    .nobg-line { margin-top:12px; padding:13px; border:1px solid var(--line); border-radius:12px; background:#fff; }
+    .nobg-line strong { color:var(--forest); }
+    #nobgStatus { margin-top:8px; }
+    #nobgStatus.ok { color:var(--success); font-weight:700; }
+    #nobgStatus.err { color:var(--danger); font-weight:700; }
+    /* preview: variasi tata letak */
+    .lp-site { --acc:#C6F36B; --sec:#1558D6; position:relative; overflow:hidden; isolation:isolate; }
+    .lp-hero > * { min-width:0; }
+    .lp-chips { display:none; flex-wrap:wrap; gap:6px; }
+    .lp-chips span { font-size:10px; font-weight:800; padding:5px 10px; border-radius:99px; border:1px solid currentColor; opacity:.85; }
+    .lay-split .lp-hero { grid-template-columns:1fr 150px; }
+    .lay-split .lp-photo { order:2; }
+    .lay-center .lp-hero { grid-template-columns:1fr; text-align:center; justify-items:center; gap:14px; }
+    .lay-center .lp-text { order:-1; }
+    .lay-center .lp-text p { display:none; }
+    .lay-center .lp-chips { display:flex; justify-content:center; }
+    .lay-center .lp-photo { width:170px; border-radius:50% 50% 22px 22px; }
+    .lay-editorial .lp-site, .lay-editorial { padding-bottom:18px; }
+    .lay-editorial .lp-hero { display:block; position:relative; min-height:280px; border-radius:18px; overflow:hidden; }
+    .lay-editorial .lp-photo { position:absolute; inset:0; width:auto; aspect-ratio:auto; border:0; border-radius:0; }
+    .lay-editorial .lp-photo::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.72)); }
+    .lay-editorial .lp-text { position:absolute; left:0; right:0; bottom:0; padding:18px; color:#fff; }
+    .lay-editorial .lp-text h3, .lay-editorial .lp-role { color:#fff !important; }
+    .lay-bento .lp-hero { grid-template-columns:1fr 1fr; gap:10px; align-items:stretch; }
+    .lay-bento .lp-photo { grid-row:span 2; width:100%; aspect-ratio:auto; min-height:230px; border-width:0; }
+    .lay-bento .lp-text, .lay-bento .lp-chips { border-radius:16px; padding:14px; background:color-mix(in srgb,var(--sec) 10%,transparent); }
+    .lay-bento .lp-text p { display:none; }
+    .lay-bento .lp-text h3 { font-size:24px; }
+    .lay-bento .lp-chips { display:flex; align-content:flex-start; }
+    .lay-bento .lp-chips { order:2; }
+    .lay-editorial .lp-text { z-index:2; }
+    .lp-site.cutout.lay-editorial .lp-photo img { left:auto; right:0; width:58%; }
+    .lp-site.cutout.lay-editorial .lp-photo::after { z-index:1; background:linear-gradient(90deg,rgba(0,0,0,.55),transparent 60%); }
+    /* preview: foto tanpa background */
+    .lp-site.cutout .lp-photo { border:0; background:transparent !important; overflow:visible; }
+    .lp-site.cutout .lp-photo::before { content:""; position:absolute; left:10%; right:10%; top:16%; bottom:0; border-radius:28px; background:var(--acc); }
+    .lp-site.cutout .lp-photo img { object-fit:contain; object-position:center bottom; z-index:1; }
+    .lp-site.cutout.lay-editorial .lp-photo::before { inset:0; border-radius:0; background:var(--sec); }
+    /* preview: efek kaca */
+    .lp-site.glass::before, .lp-site.glass::after { content:""; position:absolute; z-index:-1; border-radius:50%; filter:blur(8px); }
+    .lp-site.glass::before { width:220px; height:220px; right:-40px; top:-50px; background:radial-gradient(circle,var(--acc),transparent 68%); opacity:.75; }
+    .lp-site.glass::after { width:240px; height:240px; left:-60px; bottom:-90px; background:radial-gradient(circle,var(--sec),transparent 68%); opacity:.45; }
+    .lp-site.glass .lp-nav { padding:8px 8px 8px 14px; border-radius:99px; background:rgba(255,255,255,.2); border:1px solid rgba(255,255,255,.45); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+    .lp-site.glass .lp-pill, .lp-site.glass .lp-btn { background:rgba(255,255,255,.28) !important; color:inherit !important; border:1px solid rgba(255,255,255,.55); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); box-shadow:inset 0 1px 0 rgba(255,255,255,.6); }
+    .lp-site.glass.lay-bento .lp-text, .lp-site.glass.lay-bento .lp-chips, .lp-site.glass.lay-editorial .lp-text { background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.4); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
+    .lp-site.glass.lay-editorial .lp-text { margin:10px; border-radius:14px; }
+    /* kotak donasi ikut bergaya kaca */
+    .donate { position:relative; overflow:hidden; isolation:isolate; background:rgba(255,255,255,.5) !important; border:1px solid rgba(255,255,255,.8) !important; backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); box-shadow:0 14px 40px rgba(35,137,232,.12), inset 0 1px 0 #fff; }
+    .donate::before { content:""; position:absolute; z-index:-1; width:260px; height:260px; right:-80px; top:-100px; border-radius:50%; background:radial-gradient(circle,#53DAFF66,transparent 65%); }
+    .donate::after { content:""; position:absolute; z-index:-1; width:240px; height:240px; left:-90px; bottom:-120px; border-radius:50%; background:radial-gradient(circle,#C6F36B88,transparent 65%); }
+    @media(max-width:520px) {
+      .layout-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+      .layout-choice { padding:8px; }
+      .lay-split .lp-hero { grid-template-columns:1fr; }
+      .lay-split .lp-photo { order:0; }
+      .lay-bento .lp-photo { grid-column:1/-1; grid-row:auto; min-height:220px; }
+      .lay-bento .lp-text h3 { font-size:19px; }
+      .lp-site.cutout.lay-editorial .lp-photo img { width:100%; }
+      .lp-site.cutout.lay-editorial .lp-photo::after { background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.75)); }
+      .gt-badge { display:none; }
+    }
     /* ===== font, preview, donasi ===== */
     .font-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
     .font-choice { position:relative; display:block; border:1px solid var(--line); border-radius:14px; padding:14px 12px 12px; cursor:pointer; background:#fff; text-align:center; transition:border .15s,box-shadow .15s; }
@@ -304,6 +381,15 @@
             <label class="choice"><input type="radio" name="designStyle" value="Rekomendasi Portoku"><span><strong>Rekomendasikan untuk saya</strong><small>Portoku menentukan arah visual.</small></span></label>
           </div>
         </div>
+        <div class="field"><span class="field-label">Tata letak halaman</span>
+          <div class="layout-grid">
+            <label class="layout-choice"><input type="radio" name="layout" value="Split Klasik" checked><svg viewBox="0 0 160 110" aria-hidden="true"><rect width="160" height="110" fill="#F2F7FB"/><rect x="10" y="9" width="22" height="5" rx="2.5" fill="#12243A"/><rect x="118" y="8" width="32" height="7" rx="3.5" fill="#2389E8"/><rect x="12" y="32" width="30" height="4" rx="2" fill="#2389E8"/><rect x="12" y="41" width="64" height="9" rx="2" fill="#12243A"/><rect x="12" y="53" width="48" height="9" rx="2" fill="#12243A"/><rect x="12" y="68" width="66" height="3.5" rx="1.75" fill="#AFC3D3"/><rect x="12" y="75" width="56" height="3.5" rx="1.75" fill="#AFC3D3"/><rect x="12" y="85" width="30" height="10" rx="5" fill="#2389E8"/><rect x="98" y="30" width="50" height="72" rx="10" fill="#2389E8"/><circle cx="123" cy="56" r="11" fill="#F2F7FB"/><path d="M103 102c3-18 13-26 20-26s17 8 20 26z" fill="#F2F7FB"/></svg><strong>Split Klasik</strong><small>Teks di kiri, foto besar di kanan.</small></label>
+            <label class="layout-choice"><input type="radio" name="layout" value="Panggung Tengah"><svg viewBox="0 0 160 110" aria-hidden="true"><rect width="160" height="110" fill="#F2F7FB"/><rect x="10" y="9" width="22" height="5" rx="2.5" fill="#12243A"/><rect x="118" y="8" width="32" height="7" rx="3.5" fill="#2389E8"/><rect x="40" y="22" width="80" height="10" rx="2" fill="#12243A"/><rect x="58" y="36" width="44" height="4" rx="2" fill="#AFC3D3"/><path d="M52 110V74a28 28 0 0 1 56 0v36z" fill="#2389E8"/><circle cx="80" cy="72" r="12" fill="#F2F7FB"/><path d="M60 110c3-15 12-22 20-22s17 7 20 22z" fill="#F2F7FB"/><rect x="10" y="58" width="32" height="8" rx="4" fill="#12243A"/><rect x="14" y="70" width="26" height="8" rx="4" fill="#C6F36B"/><rect x="118" y="58" width="32" height="8" rx="4" fill="#C6F36B"/><rect x="120" y="70" width="28" height="8" rx="4" fill="#12243A"/></svg><strong>Panggung Tengah</strong><small>Nama besar di tengah, foto jadi pusat perhatian.</small></label>
+            <label class="layout-choice"><input type="radio" name="layout" value="Editorial Foto Penuh"><svg viewBox="0 0 160 110" aria-hidden="true"><rect width="160" height="110" fill="#F2F7FB"/><rect x="6" y="6" width="148" height="98" rx="10" fill="#2E4A63"/><circle cx="104" cy="44" r="16" fill="#5C7A94"/><path d="M74 104c4-26 18-36 30-36s26 10 30 36z" fill="#5C7A94"/><rect x="6" y="56" width="148" height="48" rx="0" fill="url(#eg)"/><defs><linearGradient id="eg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12243A" stop-opacity="0"/><stop offset="1" stop-color="#12243A" stop-opacity=".9"/></linearGradient></defs><rect x="14" y="13" width="20" height="4" rx="2" fill="#fff"/><rect x="118" y="12" width="28" height="7" rx="3.5" fill="#fff" fill-opacity=".85"/><rect x="14" y="66" width="72" height="9" rx="2" fill="#fff"/><rect x="14" y="79" width="52" height="9" rx="2" fill="#fff"/><rect x="14" y="93" width="28" height="4" rx="2" fill="#C6F36B"/></svg><strong>Editorial Foto Penuh</strong><small>Foto selebar layar, teks di atas foto.</small></label>
+            <label class="layout-choice"><input type="radio" name="layout" value="Bento Grid"><svg viewBox="0 0 160 110" aria-hidden="true"><rect width="160" height="110" fill="#F2F7FB"/><rect x="10" y="9" width="22" height="5" rx="2.5" fill="#12243A"/><rect x="118" y="8" width="32" height="7" rx="3.5" fill="#2389E8"/><rect x="10" y="22" width="56" height="80" rx="9" fill="#2389E8"/><circle cx="38" cy="50" r="11" fill="#F2F7FB"/><path d="M17 102c3-17 12-24 21-24s18 7 21 24z" fill="#F2F7FB"/><rect x="71" y="22" width="79" height="38" rx="9" fill="#DCEBF8"/><rect x="78" y="31" width="52" height="7" rx="2" fill="#12243A"/><rect x="78" y="43" width="36" height="4" rx="2" fill="#AFC3D3"/><rect x="71" y="64" width="38" height="38" rx="9" fill="#C6F36B"/><rect x="113" y="64" width="37" height="38" rx="9" fill="#12243A"/><rect x="78" y="76" width="22" height="5" rx="2.5" fill="#12243A"/><rect x="120" y="76" width="22" height="5" rx="2.5" fill="#fff"/></svg><strong>Bento Grid</strong><small>Info tersusun dalam kotak-kotak rapi.</small></label>
+          </div>
+          <div class="hint">Di HP, semua tata letak otomatis menyesuaikan layar.</div>
+        </div>
         <div class="field"><span class="field-label">Jenis huruf (font)</span>
           <div class="font-grid">
             <label class="font-choice"><input type="radio" name="fontStyle" value="Sans Serif" checked><span class="fs ff-sans">Aa</span><span class="fw ff-sans">Halo, salam kenal</span><strong>Sans Serif</strong><small>Modern &amp; bersih</small></label>
@@ -318,6 +404,7 @@
         <div class="field"><span class="field-label">Warna background</span><div class="palette" data-color-group="backgroundColor"></div><div class="custom-color"><input type="color" id="backgroundColor" value="#F8FCFF" aria-label="Pilih warna background"><code id="backgroundColorHex">#F8FCFF</code><span class="hint">Pilih warna khusus</span></div></div>
         <div class="field"><span class="field-label">Warna pendamping</span><div class="palette" data-color-group="secondaryColor"></div><div class="custom-color"><input type="color" id="secondaryColor" value="#1558D6" aria-label="Pilih warna pendamping"><code id="secondaryColorHex">#1558D6</code><span class="hint">Pilih warna khusus</span></div></div>
         <div class="field"><span class="field-label">Warna aksen</span><div class="palette" data-color-group="accentColor"></div><div class="custom-color"><input type="color" id="accentColor" value="#C6F36B" aria-label="Pilih warna aksen"><code id="accentColorHex">#C6F36B</code><span class="hint">Pilih warna khusus</span></div></div>
+        <div class="field"><label class="glass-toggle"><input type="checkbox" id="glassEffect"><span><strong>Efek kaca premium ✦</strong><small>Menu, tombol, dan kartu transparan berkilau seperti kaca. Khusus donatur, aktif kalau kamu berdonasi di langkah terakhir.</small></span><span class="gt-badge">Donatur</span></label></div>
         <div class="field"><label for="designNotes">Catatan tambahan untuk desain <span class="optional">Opsional</span></label><textarea id="designNotes" name="designNotes" maxlength="2000" placeholder="Contoh: banyak whitespace, animasi halus, tidak terlalu ramai..."></textarea></div>
         <div class="notice"><div>✦</div><div><strong>Belum punya ide desain?</strong>Tidak masalah. Lewati bagian ini atau pilih “Rekomendasikan untuk saya”. Portoku akan menyarankan tampilan berdasarkan profesi dan kebutuhanmu.</div></div>
       </section>
@@ -325,7 +412,7 @@
       <!-- ===== Langkah 4 ===== -->
       <section class="step" data-step="3">
         <div class="step-head"><h2>Unggah berkas</h2><p class="sub">Berkas opsional, tetapi dapat membantu kami membuat portofolio yang lebih personal.</p></div>
-        <div class="field"><label for="profilePhoto">Foto profil <span class="optional">Opsional</span></label><label class="upload-box" for="profilePhoto"><div class="upload-icon">↥</div><strong>Pilih foto profil</strong><span>JPG, PNG, atau WebP · foto besar otomatis dikecilkan</span><span id="photoList" class="file-list">Belum ada file dipilih</span><input id="profilePhoto" type="file" accept="image/jpeg,image/png,image/webp"></label></div>
+        <div class="field"><label for="profilePhoto">Foto profil <span class="optional">Opsional</span></label><label class="upload-box" for="profilePhoto"><div class="upload-icon">↥</div><strong>Pilih foto profil</strong><span>JPG, PNG, atau WebP · foto besar otomatis dikecilkan</span><span id="photoList" class="file-list">Belum ada file dipilih</span><input id="profilePhoto" type="file" accept="image/jpeg,image/png,image/webp"></label><label class="checkline nobg-line"><input type="checkbox" id="removeBg"><span><strong>Hapus background foto otomatis</strong><br>Cocok untuk foto diri: hasilnya seperti foto "potongan" di atas bentuk warna. Diproses langsung di perangkatmu, cek hasilnya di preview.</span></label><div id="nobgStatus" class="hint"></div></div>
         <div class="field"><label for="referenceFiles">CV, sertifikat, hasil karya, atau referensi desain <span class="optional">Opsional</span></label><label class="upload-box" for="referenceFiles"><div class="upload-icon">▤</div><strong>Pilih berkas pendukung</strong><span>PDF, JPG, PNG, atau WebP · maksimal 5 file total (termasuk foto profil), PDF maksimal 5 MB</span><span id="referenceList" class="file-list">Belum ada file dipilih</span><input id="referenceFiles" type="file" accept="application/pdf,image/jpeg,image/png,image/webp" multiple></label></div>
         <div class="notice" id="revFilesNote" hidden></div>
         <div class="notice"><div>♧</div><div><strong>Privasi berkas</strong>File disimpan di Google Drive milik Portoku dan tidak otomatis dipublikasikan. Hanya unggah berkas yang memang ingin kamu bagikan untuk proses pembuatan portofolio.</div></div>
@@ -362,6 +449,7 @@
             <div class="lp-nav"><b id="lpBrand">nama.</b><span class="lp-pill" id="lpPill">Hubungi</span></div>
             <div class="lp-hero">
               <div class="lp-photo" id="lpPhoto"><span id="lpInitials">NK</span><img id="lpImg" alt="" hidden></div>
+              <div class="lp-chips" id="lpChips"></div>
               <div class="lp-text"><span class="lp-role" id="lpRole">Profesi</span><h3 id="lpName">Nama Kamu</h3><p id="lpBio">Deskripsi singkat tentang dirimu akan tampil di sini.</p><span class="lp-btn" id="lpBtn">Lihat Karya <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
             </div>
           </div>
@@ -390,6 +478,6 @@
     <div class="footer">PORTOKU.PRO · YOUR STORY, PROFESSIONALLY PRESENTED</div>
   </main>
 
-  <script src="form.js?v=20261203"></script>
+  <script src="form.js?v=20261203b"></script>
 </body>
 </html>

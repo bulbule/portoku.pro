@@ -16,7 +16,7 @@ const CONFIG = {
   ],
 
   // Gambar QRIS donasi (upload ke assets/qris.png)
-  QRIS_IMAGE: "assets/qris.png",
+  QRIS_IMAGE: "assets/qris.png?v=1",
 
   // Teks berjalan (ticker)
   BENEFITS: [

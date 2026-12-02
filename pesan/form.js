@@ -12,7 +12,7 @@ const CONFIG = {
   IMAGE_MAX_SIDE: 2200,        // sisi terpanjang foto setelah dikecilkan (px)
   IMAGE_COMPRESS_ABOVE: 1.2 * 1024 * 1024,
   // Gambar QRIS donasi. Upload file-nya ke repo di assets/qris.png (boleh .jpg, ubah di sini).
-  QRIS_IMAGE: "../assets/qris.png",
+  QRIS_IMAGE: "../assets/qris.png?v=1",
   // Penghapus background (MediaPipe, berjalan di perangkat customer)
   SEG_CDN: "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14",
   SEG_MODEL: "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite",

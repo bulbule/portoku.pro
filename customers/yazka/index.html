@@ -2,147 +2,330 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f8fcff">
 <meta name="description" content="Portofolio Yazka Hilal Al Fath — Social Media Designer, video editor dasar, dan pendidik Al-Qur'an.">
+<meta property="og:title" content="Yazka Hilal Al Fath — Personal Portfolio">
+<meta property="og:description" content="Social Media Designer · Pendidik Al-Qur'an · Mahasiswa Universitas Al-Ahgaff, Yaman.">
+<meta property="og:image" content="assets/profile.webp">
 <title>Yazka Hilal Al Fath — Personal Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f8fcff;--ink:#13233d;--muted:#64748b;--blue:#1558d6;--lime:#c6f36b;--line:#e3ebf4;--white:#fff}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif;line-height:1.65}
-a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 44px));margin:auto}
-nav{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-.brand{font:800 20px Manrope,sans-serif;letter-spacing:-.8px}.brand span{color:var(--blue)}
-.navlinks{display:flex;gap:30px;font-size:13px;color:#52627a}.navlinks a:hover{color:var(--blue)}
-.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--blue);color:#fff;padding:12px 19px;border-radius:9px;font-size:13px;font-weight:700;transition:.2s}
-.nav-cta:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 9px 22px #1558d62a}
-.hero{display:grid;grid-template-columns:1.08fr .92fr;gap:70px;align-items:center;padding:82px 0 92px}
-.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--blue);font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase}
-.eyebrow:before{content:"";width:25px;height:2px;background:var(--lime)}
-h1,h2,h3,p{margin-top:0}h1{font:800 clamp(42px,6vw,68px)/1.1 Manrope,sans-serif;letter-spacing:-3.2px;margin:18px 0}
-h1 span{color:var(--blue)}.lead{font-size:16px;color:var(--muted);max-width:570px;line-height:1.9}
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}
-.meta{display:flex;gap:24px;margin-top:35px;color:var(--muted);font-size:12px}.meta strong{color:var(--ink);display:block;font-size:13px}
-.photo-frame{position:relative;max-width:390px;margin-left:auto}
-.photo-frame:before{content:"";position:absolute;inset:22px -20px -20px 22px;background:var(--lime);border-radius:20px}
-.photo-frame img{position:relative;display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 23%;border-radius:18px;background:#fff;box-shadow:0 24px 55px #18345c18}
-.photo-note{position:absolute;bottom:22px;left:-36px;background:#fff;padding:14px 18px;border-radius:12px;box-shadow:0 12px 35px #18345c18;font-size:12px}
-.photo-note b{display:block;color:var(--blue);font:700 14px Manrope}
-section{padding:82px 0;border-top:1px solid var(--line)}.section-head{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:36px}
-.kicker{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}
-h2{font:800 clamp(29px,4vw,42px)/1.2 Manrope,sans-serif;letter-spacing:-1.5px;margin:8px 0 0}
-.section-desc{max-width:410px;color:var(--muted);font-size:13px;margin:0}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px}.about-copy{font-size:15px;color:#52627a;line-height:2}
-.quote{padding:25px 28px;background:#edf4ff;border-left:3px solid var(--blue);border-radius:0 12px 12px 0;color:#314663;font:600 17px/1.7 Manrope}
-.skill-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:28px}
-.skill{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}.skill small{display:block;color:var(--muted);font-size:11px}.skill b{font:700 14px Manrope}
-.timeline{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.timeline-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px}
-.period{display:inline-block;color:var(--blue);background:#edf4ff;border-radius:6px;padding:4px 9px;font-size:11px;font-weight:700}
-.timeline-card h3{font:700 17px Manrope;margin:13px 0 5px}.timeline-card p{font-size:13px;color:var(--muted);margin:0}
-.org-list{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
-.org{display:flex;justify-content:space-between;gap:12px;padding:17px 19px;border:1px solid var(--line);background:#fff;border-radius:11px;font-size:13px}.org span{color:var(--muted);white-space:nowrap}
-.work-card{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center;background:#fff;border:1px solid var(--line);padding:18px;border-radius:16px}
-.work-image{overflow:hidden;border-radius:10px;background:#0b0f14}.work-image img{display:block;width:100%;height:390px;object-fit:cover;object-position:top}
-.work-copy{padding:20px 25px 20px 0}.work-copy h3{font:800 25px Manrope;letter-spacing:-.8px;margin:10px 0}.work-copy p{color:var(--muted);font-size:14px}.tag{display:inline-block;padding:6px 10px;border-radius:99px;background:#f0f7df;color:#486a0b;font-size:11px;font-weight:700;margin:3px 4px 3px 0}
-.contact{background:#10264a;color:#fff;border:0}.contact .kicker{color:var(--lime)}.contact h2{max-width:650px}.contact p{color:#c0ccdc;max-width:530px;font-size:14px}.contact-row{display:flex;justify-content:space-between;align-items:center;gap:25px;margin-top:28px}
-.contact .btn{background:var(--lime);color:#17304f}.contact .btn.secondary{background:transparent;color:#fff;border-color:#49617f}
-footer{padding:25px 0;color:#7b8aa0;font-size:11px}.footer-inner{display:flex;justify-content:space-between;gap:15px}
-@media(max-width:800px){.hero{grid-template-columns:1fr;gap:45px;padding:60px 0 75px}.photo-frame{width:min(82%,390px);margin:0 auto}.about-grid{grid-template-columns:1fr;gap:22px}.skill-grid{grid-template-columns:repeat(2,1fr)}.work-card{grid-template-columns:1fr}.work-copy{padding:10px 8px 16px}.work-image img{height:360px}.section-head{display:block}.section-desc{margin-top:14px}.navlinks{display:none}}
-@media(max-width:560px){.wrap{width:min(100% - 32px,1120px)}nav{height:70px}.nav-cta{padding:10px 12px;font-size:11px}.hero{padding:48px 0 65px}h1{letter-spacing:-2px}.lead{font-size:14px}.meta{gap:15px}.photo-note{left:-12px;bottom:14px}.timeline,.org-list{grid-template-columns:1fr}section{padding:62px 0}.work-image img{height:300px}.contact-row{align-items:flex-start;flex-direction:column}.footer-inner{flex-direction:column}}
+:root{--bg:#f8fcff;--ink:#0f1f38;--muted:#5d6c82;--blue:#1558d6;--blue-2:#0e3f9e;--lime:#c6f36b;--lime-ink:#2f4a05;--line:#e2eaf4;--card:#fff;--r:22px;--display:Manrope,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif;line-height:1.65;overflow-x:clip}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background-image:radial-gradient(#1558d614 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(#000,transparent 70%);-webkit-mask-image:linear-gradient(#000,transparent 70%)}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* nav */
+.nav{position:sticky;top:12px;z-index:50;margin-top:12px}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 18px;border:1px solid #ffffffcc;background:#ffffffb8;backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-radius:99px;box-shadow:0 8px 30px #0f1f380d}
+.brand{font:800 19px var(--display);letter-spacing:-.6px;display:flex;align-items:center;gap:8px}
+.brand i{width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px #c6f36b55}
+.links{display:flex;gap:4px;font-size:14px;color:var(--muted)}
+.links a{padding:8px 14px;border-radius:99px;transition:.2s}.links a:hover{background:#eef4ff;color:var(--blue)}
+
+/* buttons */
+.btn{--bg-btn:var(--ink);display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 8px 0 22px;border-radius:99px;background:var(--bg-btn);color:#fff;font:700 14px var(--display);letter-spacing:-.1px;transition:transform .25s,box-shadow .25s,background .25s;white-space:nowrap}
+.btn .dot{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--lime);color:var(--ink);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.btn .dot .i{width:16px;height:16px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px #0f1f3826}.btn:hover .dot{transform:rotate(-45deg)}
+.btn.blue{--bg-btn:var(--blue)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);padding:0 20px}
+.btn.ghost:hover{border-color:#c9d6e8}
+.btn.sm{height:42px;padding:0 6px 0 16px;font-size:13px}.btn.sm .dot{width:30px;height:30px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;grid-template-areas:"top photo" "main photo";column-gap:64px;padding:64px 0 80px;align-items:start}
+.hero-top{grid-area:top;align-self:end}.hero-photo{grid-area:photo;align-self:center}.hero-main{grid-area:main}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:99px;background:#fff;border:1px solid var(--line);font-size:13px;font-weight:500;color:var(--muted)}
+.badge b{background:var(--lime);color:var(--lime-ink);font:800 11px var(--display);letter-spacing:.8px;text-transform:uppercase;padding:4px 10px;border-radius:99px}
+h1,h2,h3,p{margin-top:0}
+h1{font:800 clamp(44px,6.6vw,78px)/1.02 var(--display);letter-spacing:-.045em;margin:22px 0 18px}
+h1 .accent{color:var(--blue);position:relative;white-space:nowrap}
+h1 .accent:after{content:"";position:absolute;left:0;right:0;bottom:.08em;height:.18em;background:var(--lime);z-index:-1;border-radius:4px;transform-origin:left;animation:mark 1s .5s both cubic-bezier(.2,.8,.2,1)}
+@keyframes mark{from{transform:scaleX(0)}}
+.roles{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.roles span{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;background:#eef4ff;color:var(--blue-2);font-size:13px;font-weight:500}
+.roles .i{width:15px;height:15px}
+.lead{font-size:17px;color:var(--muted);max-width:540px;line-height:1.8;margin-bottom:30px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
+.stat{padding:14px 18px;border-radius:16px;background:#fff;border:1px solid var(--line);min-width:150px}
+.stat b{display:block;font:800 18px var(--display);letter-spacing:-.4px}.stat small{color:var(--muted);font-size:12.5px}
+
+.photo{position:relative;max-width:420px;margin-left:auto}
+.photo-card{position:relative;border-radius:32px;overflow:hidden;background:#fff;border:1px solid var(--line);aspect-ratio:4/5;box-shadow:0 30px 70px #1558d62e;transform:rotate(1.5deg);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.photo:hover .photo-card{transform:rotate(0)}
+.photo-card img{width:100%;height:100%;object-fit:cover;object-position:center 22%}
+.photo-card:after{content:"";position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(transparent,#0f1f3888)}
+.photo-tag{position:absolute;left:18px;bottom:18px;right:18px;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;color:#fff;font-size:13px}
+.photo-tag b{font:700 15px var(--display);display:block}
+.live{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:99px;background:#ffffff26;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #ffffff40;font-size:12px;font-weight:500;white-space:nowrap}
+.live:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #c6f36bcc}70%{box-shadow:0 0 0 8px #c6f36b00}100%{box-shadow:0 0 0 0 #c6f36b00}}
+.sticker{position:absolute;top:-18px;left:-22px;z-index:3;width:92px;height:92px;border-radius:50%;background:var(--lime);display:grid;place-items:center;animation:spin 14s linear infinite;box-shadow:0 10px 25px #2f4a0522}
+.sticker svg{width:100%;height:100%}.sticker text{font:800 8.6px var(--display);letter-spacing:1px;fill:var(--lime-ink);text-transform:uppercase}
+.sticker .core{position:absolute;width:30px;height:30px;border-radius:50%;background:var(--ink);display:grid;place-items:center;color:var(--lime);animation:spin 14s linear infinite reverse}
+.sticker .core .i{width:15px;height:15px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* marquee */
+.marquee{overflow:hidden;background:var(--ink);color:#fff;padding:18px 0;transform:rotate(-1.2deg);margin:0 -10px}
+.track{display:flex;gap:34px;width:max-content;animation:slide 28s linear infinite;font:700 clamp(18px,2.4vw,26px) var(--display);letter-spacing:-.5px}
+.track span{display:flex;align-items:center;gap:34px;white-space:nowrap}.track span:after{content:"";width:12px;height:12px;background:var(--lime);border-radius:3px;transform:rotate(45deg)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:100px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:40px}
+.kicker{display:inline-flex;align-items:center;gap:10px;color:var(--blue);font:800 12px var(--display);letter-spacing:1.6px;text-transform:uppercase}
+.kicker:before{content:"";width:22px;height:2px;border-radius:2px;background:var(--blue)}
+h2{font:800 clamp(32px,4.4vw,52px)/1.08 var(--display);letter-spacing:-.04em;margin:14px 0 0}
+.head p{max-width:380px;color:var(--muted);margin:0;font-size:15px}
+
+/* bento about */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;position:relative;overflow:hidden}
+.t-about{grid-column:span 4;font-size:16px;color:#43536b;line-height:1.85}.t-about p:last-child{margin:0}
+.t-quote{grid-column:span 2;background:var(--blue);color:#fff;border:0;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.t-quote .i{width:34px;height:34px;color:var(--lime);stroke-width:1.6}
+.t-quote p{font:700 19px/1.45 var(--display);letter-spacing:-.3px;margin:0}
+.skill{grid-column:span 3;display:flex;align-items:center;gap:16px;padding:20px 22px;transition:transform .3s,border-color .3s}
+.skill:hover{transform:translateY(-3px);border-color:#bcd0ef}
+.skill .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:#eef4ff;color:var(--blue);flex:none}
+.skill:nth-child(4n+1) .ic,.skill:nth-child(4n+2) .ic{background:#f1fadf;color:var(--lime-ink)}
+.skill b{display:block;font:700 16px var(--display);letter-spacing:-.2px}.skill small{color:var(--muted);font-size:13px}
+.skills{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.skills .skill{grid-column:auto}
+
+/* timeline */
+.tl{position:relative;display:grid;gap:14px}
+.tl:before{content:"";position:absolute;left:23px;top:20px;bottom:20px;width:2px;background:linear-gradient(var(--blue),var(--lime))}
+.step{position:relative;display:grid;grid-template-columns:48px 1fr auto;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 22px 18px 0;margin-left:0}
+.step .node{position:relative;z-index:1;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--bg);margin-left:-1px}
+.step .node i{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--blue)}
+.step.now .node i{background:var(--lime);border-color:var(--ink)}
+.step h3{font:700 18px var(--display);letter-spacing:-.3px;margin:0 0 2px}.step p{margin:0;color:var(--muted);font-size:14px}
+.period{font:700 13px var(--display);color:var(--blue-2);background:#eef4ff;padding:7px 12px;border-radius:99px;white-space:nowrap}
+.step.now .period{background:var(--lime);color:var(--lime-ink)}
+.orgs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.org{display:flex;align-items:center;gap:14px;padding:18px 22px;border-radius:var(--r);background:#eef4ff;border:1px solid #dbe7fb}
+.org .ic{width:42px;height:42px;border-radius:12px;background:#fff;display:grid;place-items:center;color:var(--blue);flex:none}
+.org b{display:block;font:700 15px var(--display)}.org small{color:var(--muted);font-size:13px}
+
+/* work */
+.work{display:grid;grid-template-columns:1fr 1fr;background:var(--ink);color:#fff;border-radius:32px;overflow:hidden}
+.work-img{position:relative;background:#0b1424;padding:28px 28px 0;display:flex;align-items:flex-end;justify-content:center;min-height:460px}
+.phone{width:min(300px,100%);border-radius:30px 30px 0 0;border:8px solid #1d2a40;border-bottom:0;overflow:hidden;box-shadow:0 -20px 60px #1558d655;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.work:hover .phone{transform:translateY(-8px)}
+.phone img{width:100%;height:420px;object-fit:cover;object-position:top}
+.work-copy{padding:48px 44px;display:flex;flex-direction:column;justify-content:center}
+.work-copy .kicker{color:var(--lime)}.work-copy .kicker:before{background:var(--lime)}
+.work-copy h3{font:800 clamp(28px,3.4vw,38px)/1.1 var(--display);letter-spacing:-.03em;margin:16px 0 14px}
+.work-copy p{color:#b8c6da;font-size:15px;margin-bottom:22px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}
+.tags span{padding:7px 13px;border-radius:99px;border:1px solid #33445f;color:#dce6f3;font-size:13px}
+
+/* contact */
+.contact{padding:0 0 40px}
+.cta{position:relative;overflow:hidden;background:var(--lime);border-radius:36px;padding:64px 56px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:end}
+.cta:before{content:"";position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;border:44px solid #ffffff4d}
+.cta .kicker{color:var(--lime-ink)}.cta .kicker:before{background:var(--lime-ink)}
+.cta h2{color:var(--ink);font-size:clamp(34px,5vw,60px)}
+.cta p{color:#3c5413;font-size:16px;margin:16px 0 0;max-width:460px}
+.channels{position:relative;display:grid;gap:10px}
+.ch{display:flex;align-items:center;gap:14px;padding:14px 14px 14px 16px;border-radius:18px;background:#ffffffb3;border:1px solid #ffffffd9;transition:transform .25s,background .25s}
+.ch:hover{transform:translateX(4px);background:#fff}
+.ch .ic{width:42px;height:42px;border-radius:12px;background:var(--ink);color:var(--lime);display:grid;place-items:center;flex:none}
+.ch b{display:block;font:700 15px var(--display)}.ch small{color:#4d5f2a;font-size:13px;word-break:break-all}
+.ch .go{margin-left:auto;color:var(--ink);transition:transform .3s}.ch:hover .go{transform:translateX(3px)}
+footer{padding:30px 0 40px;color:var(--muted);font-size:13px}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.foot a{display:inline-flex;align-items:center;gap:6px}.foot a:hover{color:var(--blue)}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+
+/* mobile */
+@media(max-width:860px){
+  .links{display:none}
+  .hero{grid-template-columns:1fr;grid-template-areas:"top" "photo" "main";padding:34px 0 64px;text-align:center}
+  .hero-top{justify-self:center}
+  .photo{margin:30px auto 6px;width:min(84%,360px)}
+  .sticker{width:78px;height:78px;left:-16px;top:-14px}
+  .roles,.actions,.stats{justify-content:center}
+  .lead{margin-left:auto;margin-right:auto}
+  .stat{flex:1;min-width:0}
+  .head{display:block}.head p{margin-top:14px}
+  .t-about,.t-quote{grid-column:1/-1}
+  .skills{grid-template-columns:1fr 1fr}
+  .work{grid-template-columns:1fr}.work-img{min-height:0;padding-top:34px}.phone img{height:360px}
+  .work-copy{padding:34px 26px 38px}
+  .cta{grid-template-columns:1fr;padding:44px 26px 28px}
+  .orgs{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+  .wrap{width:calc(100% - 28px)}
+  h1{font-size:clamp(40px,12.5vw,54px);margin:18px 0 16px}
+  .lead{font-size:15.5px}
+  .actions .btn{flex:1;justify-content:space-between}.actions .btn.ghost{justify-content:center}
+  section{padding:72px 0}
+  .tile{padding:22px}.skill{flex-direction:column;align-items:flex-start;gap:12px;padding:18px}
+  .tl:before{left:19px}
+  .step{grid-template-columns:40px 1fr;padding:16px 16px 16px 0;gap:12px;align-items:start}
+  .step .node{width:40px;height:40px;margin-top:2px}
+  .period{grid-column:2;justify-self:start;margin-top:-2px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 </style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<header class="wrap">
-<nav>
-  <a class="brand" href="#">Y<span>H.</span></a>
-  <div class="navlinks"><a href="#tentang">Tentang</a><a href="#perjalanan">Perjalanan</a><a href="#karya">Karya</a><a href="#kontak">Kontak</a></div>
-  <a class="nav-cta" href="#kontak">Hubungi Saya ↗</a>
-</nav>
-</header>
-<main>
-<div class="wrap hero">
-  <div>
-    <div class="eyebrow">Personal Portfolio</div>
-    <h1>Yazka Hilal<br><span>Al Fath.</span></h1>
-    <p class="lead">Mahasiswa dengan latar pendidikan pesantren, pengalaman mengajar Al-Qur’an, serta ketertarikan pada desain media sosial dan komunikasi. Senang belajar, berkolaborasi, dan bertumbuh melalui pengalaman baru.</p>
-    <div class="hero-actions">
-      <a class="btn" href="#karya">Lihat Karya <span>↗</span></a>
-      <a class="btn secondary" href="https://www.instagram.com/yahlal_/" target="_blank" rel="noopener">Instagram ↗</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+  <symbol id="chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.4A8.4 8.4 0 1 1 21 11.5z"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
+  <symbol id="pen" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></symbol>
+  <symbol id="film" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 9 5 3-5 3V9z"/></symbol>
+  <symbol id="talk" viewBox="0 0 24 24"><path d="M7 9h10M7 13h6"/><path d="M4 4h16v12H8l-4 4V4z"/></symbol>
+  <symbol id="team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2z"/><path d="M8 7h8"/></symbol>
+  <symbol id="quote" viewBox="0 0 24 24"><path d="M7 7h4v5c0 3-1.5 5-4 5.5M14 7h4v5c0 3-1.5 5-4 5.5"/></symbol>
+  <symbol id="spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol>
+  <symbol id="users" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+</svg>
+
+<div class="wrap nav">
+  <nav class="nav-in" aria-label="Navigasi utama">
+    <a class="brand" href="#top"><i></i>yazka.</a>
+    <div class="links"><a href="#tentang">Tentang</a><a href="#perjalanan">Perjalanan</a><a href="#karya">Karya</a></div>
+    <a class="btn sm nav-cta" href="#kontak">Hubungi<span class="dot"><svg class="i"><use href="#arrow"/></svg></span></a>
+  </nav>
+</div>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="hero-top rv"><span class="badge"><b>Personal Portfolio</b>2026</span></div>
+
+    <div class="hero-photo rv">
+      <div class="photo">
+        <div class="sticker" aria-hidden="true">
+          <svg viewBox="0 0 100 100"><defs><path id="circ" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs><text><textPath href="#circ" textLength="236" lengthAdjust="spacing">open to collaborate • open to learn •</textPath></text></svg>
+          <span class="core"><svg class="i"><use href="#spark"/></svg></span>
+        </div>
+        <div class="photo-card">
+          <img src="assets/profile.webp" alt="Foto profil Yazka Hilal Al Fath" width="420" height="525" fetchpriority="high">
+          <div class="photo-tag"><div><b>Social Media Designer</b>Yaman · Indonesia</div><span class="live">Tersedia</span></div>
+        </div>
+      </div>
     </div>
-    <div class="meta">
-      <div><strong>2023—2026</strong>Universitas Al-Ahgaff</div>
-      <div><strong>IKDAR Yaman</strong>Social Media Designer</div>
+
+    <div class="hero-main rv">
+      <h1>Yazka Hilal<br><span class="accent">Al Fath.</span></h1>
+      <div class="roles">
+        <span><svg class="i"><use href="#pen"/></svg>Social Media Designer</span>
+        <span><svg class="i"><use href="#book"/></svg>Pendidik Al-Qur’an</span>
+      </div>
+      <p class="lead">Mahasiswa dengan latar pendidikan pesantren, pengalaman mengajar Al-Qur’an, serta ketertarikan pada desain media sosial dan komunikasi. Senang belajar, berkolaborasi, dan bertumbuh lewat pengalaman baru.</p>
+      <div class="actions">
+        <a class="btn blue" href="#karya">Lihat Karya<span class="dot"><svg class="i"><use href="#arrow"/></svg></span></a>
+        <a class="btn ghost" href="https://www.instagram.com/yahlal_/" target="_blank" rel="noopener"><svg class="i"><use href="#ig"/></svg>Instagram</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>Al-Ahgaff</b><small>Universitas · 2023—2026</small></div>
+        <div class="stat"><b>IKDAR Yaman</b><small>Social Media Designer</small></div>
+      </div>
     </div>
   </div>
-  <div class="photo-frame">
-    <img src="assets/profile.webp" alt="Foto profil Yazka Hilal Al Fath">
-    <div class="photo-note"><b>Open to learn & collaborate</b>Komunikasi · Kreativitas · Kolaborasi</div>
-  </div>
-</div>
 
-<section id="tentang">
-<div class="wrap">
-  <div class="section-head"><div><div class="kicker">01 / Tentang Saya</div><h2>Belajar, bertumbuh,<br>dan memberi kontribusi.</h2></div><p class="section-desc">Perpaduan pengalaman pendidikan, pengabdian, organisasi, dan kreativitas digital.</p></div>
-  <div class="about-grid">
-    <p class="about-copy">Saya merupakan mahasiswa dengan latar pendidikan pondok pesantren dan pengalaman satu tahun mengabdi sebagai pengajar Baca Tulis Al-Qur’an di SDIT. Pengalaman tersebut membentuk kedisiplinan, kemampuan komunikasi, manajemen waktu, serta tanggung jawab dalam menjalankan tugas.<br><br>Saya memiliki kemauan untuk terus belajar, terbuka terhadap pengalaman baru, dan berusaha memberikan kontribusi terbaik dalam setiap pekerjaan yang dijalani.</p>
-    <div class="quote">“Terus belajar, menjaga tanggung jawab, dan menghadirkan kontribusi yang bermanfaat dalam setiap kesempatan.”</div>
-  </div>
-  <div class="skill-grid">
-    <div class="skill"><small>01</small><b>Social Media Design</b></div>
-    <div class="skill"><small>02</small><b>Basic Video Editing</b></div>
-    <div class="skill"><small>03</small><b>Communication</b></div>
-    <div class="skill"><small>04</small><b>Teamwork</b></div>
-  </div>
-</div>
-</section>
+  <div class="marquee" aria-hidden="true"><div class="track">
+    <span>Social Media Design</span><span>Basic Video Editing</span><span>Communication</span><span>Teamwork</span><span>Pendidikan Al-Qur’an</span>
+    <span>Social Media Design</span><span>Basic Video Editing</span><span>Communication</span><span>Teamwork</span><span>Pendidikan Al-Qur’an</span>
+  </div></div>
 
-<section id="perjalanan">
-<div class="wrap">
-  <div class="section-head"><div><div class="kicker">02 / Perjalanan</div><h2>Pendidikan & pengalaman.</h2></div><p class="section-desc">Tahapan pendidikan dan pengalaman yang membentuk perjalanan saya hingga saat ini.</p></div>
-  <div class="timeline">
-    <article class="timeline-card"><span class="period">2023 — 2026</span><h3>Universitas Al-Ahgaff</h3><p>Melanjutkan pendidikan tinggi di Universitas Al-Ahgaff, Yaman.</p></article>
-    <article class="timeline-card"><span class="period">2022 — 2023</span><h3>Guru — SDIT Al Itqon Balaraja</h3><p>Pengalaman mengajar Baca Tulis Al-Qur’an selama satu tahun.</p></article>
-    <article class="timeline-card"><span class="period">2016 — 2022</span><h3>Pondok Pesantren Daarul Rahman</h3><p>Menempuh pendidikan dengan lingkungan pembelajaran pesantren.</p></article>
-    <article class="timeline-card"><span class="period">2021 — 2022</span><h3>Bagian Keamanan Pondok</h3><p>Berorganisasi dan menjalankan tanggung jawab di bidang keamanan.</p></article>
-  </div>
-  <div class="org-list">
-    <div class="org"><b>Anggota LD PCINU Yaman</b><span>2025 — 2027</span></div>
-    <div class="org"><b>Social Media Designer — IKDAR Yaman</b><span>Desain konten</span></div>
-  </div>
-</div>
-</section>
-
-<section id="karya">
-<div class="wrap">
-  <div class="section-head"><div><div class="kicker">03 / Pilihan Karya</div><h2>Kreativitas dalam visual.</h2></div><p class="section-desc">Dokumentasi tampilan akun media sosial IKDAR Yaman sebagai salah satu ruang kontribusi desain.</p></div>
-  <article class="work-card">
-    <div class="work-image"><img src="assets/ikdar-yaman-instagram.webp" alt="Tampilan feed Instagram IKDAR Yaman"></div>
-    <div class="work-copy">
-      <div class="kicker">Social Media Design</div>
-      <h3>Konten visual<br>IKDAR Yaman</h3>
-      <p>Terlibat sebagai desainer media sosial dengan konten seputar informasi organisasi, dokumentasi kegiatan, serta publikasi ucapan dan apresiasi.</p>
-      <div><span class="tag">Content Design</span><span class="tag">Visual Communication</span><span class="tag">Instagram</span></div>
-      <p style="margin-top:22px"><a class="btn" href="https://www.instagram.com/ikdar_yaman/" target="_blank" rel="noopener">Kunjungi Instagram ↗</a></p>
+  <section id="tentang">
+    <div class="wrap">
+      <div class="head rv"><div><span class="kicker">Tentang saya</span><h2>Belajar, bertumbuh,<br>dan berkontribusi.</h2></div><p>Perpaduan pendidikan, pengabdian, organisasi, dan kreativitas digital.</p></div>
+      <div class="bento">
+        <div class="tile t-about rv">
+          <p>Saya mahasiswa dengan latar pendidikan pondok pesantren dan pengalaman satu tahun mengabdi sebagai pengajar Baca Tulis Al-Qur’an di SDIT. Pengalaman itu membentuk kedisiplinan, kemampuan komunikasi, manajemen waktu, dan tanggung jawab dalam menjalankan tugas.</p>
+          <p>Saya punya kemauan untuk terus belajar, terbuka terhadap pengalaman baru, dan berusaha memberi kontribusi terbaik di setiap pekerjaan yang dijalani.</p>
+        </div>
+        <div class="tile t-quote rv"><svg class="i"><use href="#quote"/></svg><p>Terus belajar, menjaga tanggung jawab, dan menghadirkan kontribusi yang bermanfaat.</p></div>
+        <div class="skills">
+          <div class="tile skill rv"><span class="ic"><svg class="i"><use href="#pen"/></svg></span><div><b>Social Media Design</b><small>Konten feed & publikasi</small></div></div>
+          <div class="tile skill rv"><span class="ic"><svg class="i"><use href="#film"/></svg></span><div><b>Video Editing</b><small>Editing dasar</small></div></div>
+          <div class="tile skill rv"><span class="ic"><svg class="i"><use href="#talk"/></svg></span><div><b>Communication</b><small>Mengajar & presentasi</small></div></div>
+          <div class="tile skill rv"><span class="ic"><svg class="i"><use href="#team"/></svg></span><div><b>Teamwork</b><small>Organisasi & kolaborasi</small></div></div>
+        </div>
+      </div>
     </div>
-  </article>
-</div>
-</section>
+  </section>
 
-<section class="contact" id="kontak">
-<div class="wrap">
-  <div class="kicker">04 / Mari Terhubung</div>
-  <h2>Terbuka untuk kesempatan dan kolaborasi baru.</h2>
-  <p>Silakan hubungi saya untuk berdiskusi, bertukar ide, atau menjajaki kesempatan kerja sama.</p>
-  <div class="contact-row">
-    <div><div style="font-weight:700">Yazka Hilal Al Fath</div><div style="font-size:13px;color:#c0ccdc">hilalalfath94@gmail.com</div></div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="https://wa.me/6285772019984" target="_blank" rel="noopener">WhatsApp ↗</a><a class="btn secondary" href="mailto:hilalalfath94@gmail.com">Email ↗</a></div>
-  </div>
-</div>
-</section>
+  <section id="perjalanan" style="padding-top:0">
+    <div class="wrap">
+      <div class="head rv"><div><span class="kicker">Perjalanan</span><h2>Pendidikan &amp;<br>pengalaman.</h2></div><p>Tahapan yang membentuk perjalanan saya hingga saat ini.</p></div>
+      <div class="tl">
+        <article class="step now rv"><span class="node"><i></i></span><div><h3>Universitas Al-Ahgaff</h3><p>Melanjutkan pendidikan tinggi di Yaman.</p></div><span class="period">2023 — 2026</span></article>
+        <article class="step rv"><span class="node"><i></i></span><div><h3>Guru — SDIT Al Itqon Balaraja</h3><p>Mengajar Baca Tulis Al-Qur’an selama satu tahun.</p></div><span class="period">2022 — 2023</span></article>
+        <article class="step rv"><span class="node"><i></i></span><div><h3>Bagian Keamanan Pondok</h3><p>Berorganisasi dan menjalankan tanggung jawab bidang keamanan.</p></div><span class="period">2021 — 2022</span></article>
+        <article class="step rv"><span class="node"><i></i></span><div><h3>Pondok Pesantren Daarul Rahman</h3><p>Menempuh pendidikan di lingkungan pesantren.</p></div><span class="period">2016 — 2022</span></article>
+      </div>
+      <div class="orgs">
+        <div class="org rv"><span class="ic"><svg class="i"><use href="#users"/></svg></span><div><b>Anggota LD PCINU Yaman</b><small>2025 — 2027</small></div></div>
+        <div class="org rv"><span class="ic"><svg class="i"><use href="#pen"/></svg></span><div><b>Social Media Designer</b><small>IKDAR Yaman · Desain konten</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="karya" style="padding-top:0">
+    <div class="wrap">
+      <div class="head rv"><div><span class="kicker">Pilihan karya</span><h2>Kreativitas<br>dalam visual.</h2></div><p>Ruang kontribusi desain di akun media sosial IKDAR Yaman.</p></div>
+      <article class="work rv">
+        <div class="work-img"><div class="phone"><img src="assets/ikdar-yaman-instagram.webp" alt="Tampilan feed Instagram IKDAR Yaman" loading="lazy" decoding="async"></div></div>
+        <div class="work-copy">
+          <span class="kicker">Social Media Design</span>
+          <h3>Konten visual IKDAR Yaman</h3>
+          <p>Terlibat sebagai desainer media sosial untuk konten informasi organisasi, dokumentasi kegiatan, serta publikasi ucapan dan apresiasi.</p>
+          <div class="tags"><span>Content Design</span><span>Visual Communication</span><span>Instagram</span></div>
+          <div><a class="btn blue" href="https://www.instagram.com/ikdar_yaman/" target="_blank" rel="noopener">Kunjungi Instagram<span class="dot"><svg class="i"><use href="#arrow"/></svg></span></a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="contact" id="kontak">
+    <div class="wrap">
+      <div class="cta rv">
+        <div><span class="kicker">Mari terhubung</span><h2>Terbuka untuk kolaborasi baru.</h2><p>Hubungi saya untuk berdiskusi, bertukar ide, atau menjajaki kesempatan kerja sama.</p></div>
+        <div class="channels">
+          <a class="ch" href="https://wa.me/6285772019984" target="_blank" rel="noopener"><span class="ic"><svg class="i"><use href="#chat"/></svg></span><div><b>WhatsApp</b><small>Chat langsung</small></div><svg class="i go"><use href="#arrow"/></svg></a>
+          <a class="ch" href="mailto:hilalalfath94@gmail.com"><span class="ic"><svg class="i"><use href="#mail"/></svg></span><div><b>Email</b><small>hilalalfath94@gmail.com</small></div><svg class="i go"><use href="#arrow"/></svg></a>
+          <a class="ch" href="https://www.instagram.com/yahlal_/" target="_blank" rel="noopener"><span class="ic"><svg class="i"><use href="#ig"/></svg></span><div><b>Instagram</b><small>@yahlal_</small></div><svg class="i go"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
-<footer><div class="wrap footer-inner"><span>© 2026 Yazka Hilal Al Fath</span><span>Designed with care · Personal Portfolio</span></div></footer>
+
+<footer><div class="wrap foot"><span>© <span id="yr">2026</span> Yazka Hilal Al Fath</span><a href="#top">Kembali ke atas<svg class="i" style="width:15px;height:15px"><use href="#up"/></svg></a></div></footer>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(e,i){e.style.transitionDelay=(i%4)*70+'ms';io.observe(e)});
+})();
+</script>
 </body>
 </html>

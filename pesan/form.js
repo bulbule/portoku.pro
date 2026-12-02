@@ -18,6 +18,23 @@ const CONFIG = {
   SEG_MODEL: "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite",
   CUTOUT_MAX_SIDE: 1600
 };
+const PRESETS = [
+  ["Ocean Fresh", "#F8FCFF", "#1558D6", "#C6F36B"],
+  ["Midnight", "#0F172A", "#38BDF8", "#F472B6"],
+  ["Sunset", "#FFF7ED", "#EA580C", "#FBBF24"],
+  ["Forest", "#F0FDF4", "#166534", "#A3E635"],
+  ["Monokrom", "#FFFFFF", "#111827", "#9CA3AF"],
+  ["Rose", "#FFF1F2", "#BE185D", "#FDA4AF"],
+  ["Lavender", "#F5F3FF", "#6D28D9", "#C4B5FD"],
+  ["Mocha", "#FAF7F2", "#7C4A2D", "#D6C2A1"]
+];
+const STEP_INFO = [
+  ["Profil", "±1 menit", "Santai, cuma butuh sekitar 3 menit ✨"],
+  ["Pengalaman", "±1 menit", "Mantap! Ceritakan perjalananmu 💼"],
+  ["Tema", "bagian paling seru", "Bagian paling seru: pilih gayamu 🎨"],
+  ["Berkas", "±30 detik", "Hampir selesai, tinggal foto 📸"],
+  ["Konfirmasi", "langkah terakhir", "Langkah terakhir, cek lalu kirim 🚀"]
+];
 const LAYOUTS = { "Split Klasik": "split", "Panggung Tengah": "center", "Editorial Foto Penuh": "editorial", "Bento Grid": "bento" };
 
 // Font per jenis: judul (h) dan teks isi (b). Nama font tidak ditampilkan ke customer.
@@ -101,6 +118,23 @@ function buildPalettes() {
     updateColorUI(id);
   });
 }
+function buildPresets() {
+  el("presetGrid").innerHTML = PRESETS.map((p, i) =>
+    '<button type="button" class="preset" data-i="' + i + '" aria-label="Kombinasi ' + p[0] + '"><span class="sw"><i style="background:' + p[1] + '"></i><i style="background:' + p[2] + '"></i><i style="background:' + p[3] + '"></i></span><b>' + p[0] + "</b></button>").join("");
+  el("presetGrid").addEventListener("click", e => {
+    const b = e.target.closest(".preset");
+    if (!b) return;
+    const p = PRESETS[Number(b.dataset.i)];
+    [["backgroundColor", p[1]], ["secondaryColor", p[2]], ["accentColor", p[3]]].forEach(([id, hex]) => { el(id).value = hex.toLowerCase(); updateColorUI(id); });
+  });
+}
+function markPreset() {
+  const cur = ["backgroundColor", "secondaryColor", "accentColor"].map(id => el(id).value.toUpperCase()).join();
+  document.querySelectorAll(".preset").forEach(b => {
+    const p = PRESETS[Number(b.dataset.i)];
+    b.classList.toggle("on", [p[1], p[2], p[3]].join() === cur);
+  });
+}
 function updateColorUI(id) {
   const color = el(id).value.toUpperCase();
   el(id + "Hex").textContent = color;
@@ -110,6 +144,7 @@ function updateColorUI(id) {
     button.classList.toggle("selected", selected);
     button.querySelector(".swatch-color").textContent = selected ? "✓" : "";
   });
+  if (el("presetGrid") && el("presetGrid").children.length) markPreset();
   updatePreview();
 }
 function readableText(hex) {
@@ -319,8 +354,9 @@ function updateProgress() {
   el("nextBtn").style.display = currentStep === 4 ? "none" : "inline-block";
   el("submitBtn").style.display = currentStep === 4 ? "inline-block" : "none";
   if (currentStep === 4) renderSummary();
-  el("livePreview").classList.toggle("show", currentStep >= 2);
-  if (currentStep >= 2) updatePreview();
+  el("progressPct").textContent = Math.round(currentStep / 5 * 100) + "%";
+  el("progressMsg").textContent = STEP_INFO[currentStep][2];
+  updatePreview();
   clearStatus();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -558,6 +594,7 @@ function showSuccess() {
   document.querySelectorAll(".step").forEach(s => s.classList.remove("active"));
   el("actions").style.display = "none";
   el("progress").style.display = "none";
+  el("progressMeta").style.display = "none";
   clearStatus();
   const name = val("name"), slug = val("slug");
   document.querySelector(".hero h1").textContent = revision ? "Revisimu sudah kami terima." : "Pesananmu sudah kami terima.";
@@ -566,19 +603,24 @@ function showSuccess() {
   el("successText").textContent = "Data portofoliomu berhasil dikirim. Tim Portoku akan meninjau data dan ketersediaan subdomain " +
     slug + ".portoku.pro sebelum menghubungimu lewat WhatsApp." +
     (isDonor() ? " Terima kasih atas donasinya, pesananmu masuk antrean prioritas." : "");
-  const msg = "Halo Portoku.pro, saya " + name + ". Saya baru mengisi form pesanan portofolio (subdomain: " + slug +
-    ".portoku.pro" + (isDonor() ? ", sudah berdonasi" : "") + ").";
-  el("successWa").href = "https://wa.me/" + CONFIG.WA_NUMBER + "?text=" + encodeURIComponent(msg);
+  const id = revision ? revision.code : revisionCode;
+  const msg = "Halo Portoku.pro, saya " + name + ". Saya baru mengisi form pesanan portofolio.\n" +
+    "Domain: " + slug + ".portoku.pro\n" + (id ? "ID revisi: " + id + "\n" : "") +
+    (isDonor() ? "Saya sudah berdonasi (bukti terlampir di form)." : "");
+  el("successWa").href = "https://wa.me/" + CONFIG.WA_NUMBER + "?text=" + encodeURIComponent(msg.trim());
   if (revision) {
     el("successText").textContent = "Permintaan revisi ke-" + revision.number + " untuk " + slug +
       ".portoku.pro sudah kami terima. Kami kabari lewat email begitu perubahannya tampil." +
       (revision.number >= revision.max ? " Ini revisi gratis terakhir; revisi berikutnya lewat admin." : "");
     el("successWa").href = "https://wa.me/" + CONFIG.WA_NUMBER + "?text=" + encodeURIComponent(
-      "Halo Portoku.pro, saya " + name + ". Saya baru mengirim revisi ke-" + revision.number + " untuk " + slug + ".portoku.pro.");
+      "Halo Portoku.pro, saya " + name + ". Saya baru mengirim revisi ke-" + revision.number + ".\nDomain: " + slug + ".portoku.pro\nID revisi: " + revision.code);
   }
   const code = revision ? revision.code : revisionCode;
   if (code) { el("codeText").textContent = code; el("codeBox").hidden = false; }
   el("success").classList.add("show");
+  el("previewFab").hidden = true;
+  el("previewSide").classList.remove("open");
+  confetti();
   el("success").scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
@@ -647,8 +689,39 @@ el("revLoad").addEventListener("click", () => loadRevisionCode(el("revCode").val
 el("revCode").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); loadRevisionCode(el("revCode").value); } });
 el("codeCopy").addEventListener("click", () => {
   const t = el("codeText").textContent;
-  const done = () => { el("codeCopy").textContent = "Tersalin!"; };
+  const done = () => { el("codeCopy").lastChild.textContent = "ID tersalin!"; };
   if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, () => {});
+});
+
+/* ---------- preview mengambang (HP), konfeti, penghitung ---------- */
+function setPreviewOpen(open) {
+  el("previewSide").classList.toggle("open", open);
+  document.body.style.overflow = open ? "hidden" : "";
+}
+el("previewFab").addEventListener("click", () => { updatePreview(); setPreviewOpen(true); });
+el("previewClose").addEventListener("click", () => setPreviewOpen(false));
+el("previewSide").addEventListener("click", e => { if (e.target === el("previewSide")) setPreviewOpen(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") setPreviewOpen(false); });
+function confetti() {
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const colors = ["#1558D6", "#C6F36B", "#53DAFF", "#FBBF24", "#F472B6", "#12243A"];
+  for (let i = 0; i < 90; i++) {
+    const c = document.createElement("i");
+    c.className = "confetti";
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.background = colors[i % colors.length];
+    c.style.setProperty("--dx", (Math.random() * 160 - 80) + "px");
+    c.style.setProperty("--r", (Math.random() * 720 - 360) + "deg");
+    c.style.animationDuration = (2.2 + Math.random() * 1.8) + "s";
+    c.style.animationDelay = (Math.random() * 0.5) + "s";
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 4800);
+  }
+}
+el("bio").addEventListener("input", () => { el("bioCount").textContent = el("bio").value.length + "/3000"; });
+document.querySelectorAll(".step").forEach((sec, i) => {
+  const head = sec.querySelector(".step-head");
+  if (head) head.insertAdjacentHTML("afterbegin", '<span class="step-badge">Langkah ' + (i + 1) + " dari 5 · " + STEP_INFO[i][1] + "</span>");
 });
 
 /* ---------- init ---------- */
@@ -686,6 +759,7 @@ el("donationProof").addEventListener("change", () => { renderFileList("donationP
   img.src = CONFIG.QRIS_IMAGE;
 })();
 
+buildPresets();
 buildPalettes();
 addSocialRow("Instagram", "");
 updateProgress();

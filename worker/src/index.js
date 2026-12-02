@@ -1,7 +1,7 @@
 const OWNER = "bulbule";
 const REPO = "portoku.pro";
 const BRANCH = "main";
-const CACHE_VERSION = "20261202-5";
+const CACHE_VERSION = "20261202-6";
 const ROOT_HOSTS = new Set(["portoku.pro", "www.portoku.pro"]);
 
 const CUSTOMERS = {
@@ -80,7 +80,10 @@ export default {
       });
       if (!origin.ok) return notFound();
 
-      const headers = new Headers(origin.headers);
+      // Jangan salin header dari raw.githubusercontent.com: header itu berisi
+      // Content-Security-Policy "default-src 'none'; sandbox" yang memblokir semua foto,
+      // font, dan JavaScript di halaman customer. Buat header baru yang bersih.
+      const headers = new Headers();
       headers.set("Content-Type", contentType(pathname));
       headers.set("X-Content-Type-Options", "nosniff");
       headers.set("Referrer-Policy", "strict-origin-when-cross-origin");

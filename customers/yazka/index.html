@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8fcff">
+<meta name="description" content="Portofolio Yazka Hilal Al Fath — Social Media Designer, video editor dasar, dan pendidik Al-Qur'an.">
+<title>Yazka Hilal Al Fath — Personal Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f8fcff;--ink:#13233d;--muted:#64748b;--blue:#1558d6;--lime:#c6f36b;--line:#e3ebf4;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif;line-height:1.65}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 44px));margin:auto}
+nav{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{font:800 20px Manrope,sans-serif;letter-spacing:-.8px}.brand span{color:var(--blue)}
+.navlinks{display:flex;gap:30px;font-size:13px;color:#52627a}.navlinks a:hover{color:var(--blue)}
+.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--blue);color:#fff;padding:12px 19px;border-radius:9px;font-size:13px;font-weight:700;transition:.2s}
+.nav-cta:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 9px 22px #1558d62a}
+.hero{display:grid;grid-template-columns:1.08fr .92fr;gap:70px;align-items:center;padding:82px 0 92px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--blue);font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase}
+.eyebrow:before{content:"";width:25px;height:2px;background:var(--lime)}
+h1,h2,h3,p{margin-top:0}h1{font:800 clamp(42px,6vw,68px)/1.1 Manrope,sans-serif;letter-spacing:-3.2px;margin:18px 0}
+h1 span{color:var(--blue)}.lead{font-size:16px;color:var(--muted);max-width:570px;line-height:1.9}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.meta{display:flex;gap:24px;margin-top:35px;color:var(--muted);font-size:12px}.meta strong{color:var(--ink);display:block;font-size:13px}
+.photo-frame{position:relative;max-width:390px;margin-left:auto}
+.photo-frame:before{content:"";position:absolute;inset:22px -20px -20px 22px;background:var(--lime);border-radius:20px}
+.photo-frame img{position:relative;display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 23%;border-radius:18px;background:#fff;box-shadow:0 24px 55px #18345c18}
+.photo-note{position:absolute;bottom:22px;left:-36px;background:#fff;padding:14px 18px;border-radius:12px;box-shadow:0 12px 35px #18345c18;font-size:12px}
+.photo-note b{display:block;color:var(--blue);font:700 14px Manrope}
+section{padding:82px 0;border-top:1px solid var(--line)}.section-head{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:36px}
+.kicker{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}
+h2{font:800 clamp(29px,4vw,42px)/1.2 Manrope,sans-serif;letter-spacing:-1.5px;margin:8px 0 0}
+.section-desc{max-width:410px;color:var(--muted);font-size:13px;margin:0}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px}.about-copy{font-size:15px;color:#52627a;line-height:2}
+.quote{padding:25px 28px;background:#edf4ff;border-left:3px solid var(--blue);border-radius:0 12px 12px 0;color:#314663;font:600 17px/1.7 Manrope}
+.skill-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:28px}
+.skill{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}.skill small{display:block;color:var(--muted);font-size:11px}.skill b{font:700 14px Manrope}
+.timeline{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.timeline-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px}
+.period{display:inline-block;color:var(--blue);background:#edf4ff;border-radius:6px;padding:4px 9px;font-size:11px;font-weight:700}
+.timeline-card h3{font:700 17px Manrope;margin:13px 0 5px}.timeline-card p{font-size:13px;color:var(--muted);margin:0}
+.org-list{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.org{display:flex;justify-content:space-between;gap:12px;padding:17px 19px;border:1px solid var(--line);background:#fff;border-radius:11px;font-size:13px}.org span{color:var(--muted);white-space:nowrap}
+.work-card{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center;background:#fff;border:1px solid var(--line);padding:18px;border-radius:16px}
+.work-image{overflow:hidden;border-radius:10px;background:#0b0f14}.work-image img{display:block;width:100%;height:390px;object-fit:cover;object-position:top}
+.work-copy{padding:20px 25px 20px 0}.work-copy h3{font:800 25px Manrope;letter-spacing:-.8px;margin:10px 0}.work-copy p{color:var(--muted);font-size:14px}.tag{display:inline-block;padding:6px 10px;border-radius:99px;background:#f0f7df;color:#486a0b;font-size:11px;font-weight:700;margin:3px 4px 3px 0}
+.contact{background:#10264a;color:#fff;border:0}.contact .kicker{color:var(--lime)}.contact h2{max-width:650px}.contact p{color:#c0ccdc;max-width:530px;font-size:14px}.contact-row{display:flex;justify-content:space-between;align-items:center;gap:25px;margin-top:28px}
+.contact .btn{background:var(--lime);color:#17304f}.contact .btn.secondary{background:transparent;color:#fff;border-color:#49617f}
+footer{padding:25px 0;color:#7b8aa0;font-size:11px}.footer-inner{display:flex;justify-content:space-between;gap:15px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;gap:45px;padding:60px 0 75px}.photo-frame{width:min(82%,390px);margin:0 auto}.about-grid{grid-template-columns:1fr;gap:22px}.skill-grid{grid-template-columns:repeat(2,1fr)}.work-card{grid-template-columns:1fr}.work-copy{padding:10px 8px 16px}.work-image img{height:360px}.section-head{display:block}.section-desc{margin-top:14px}.navlinks{display:none}}
+@media(max-width:560px){.wrap{width:min(100% - 32px,1120px)}nav{height:70px}.nav-cta{padding:10px 12px;font-size:11px}.hero{padding:48px 0 65px}h1{letter-spacing:-2px}.lead{font-size:14px}.meta{gap:15px}.photo-note{left:-12px;bottom:14px}.timeline,.org-list{grid-template-columns:1fr}section{padding:62px 0}.work-image img{height:300px}.contact-row{align-items:flex-start;flex-direction:column}.footer-inner{flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="wrap">
+<nav>
+  <a class="brand" href="#">Y<span>H.</span></a>
+  <div class="navlinks"><a href="#tentang">Tentang</a><a href="#perjalanan">Perjalanan</a><a href="#karya">Karya</a><a href="#kontak">Kontak</a></div>
+  <a class="nav-cta" href="#kontak">Hubungi Saya ↗</a>
+</nav>
+</header>
+<main>
+<div class="wrap hero">
+  <div>
+    <div class="eyebrow">Personal Portfolio</div>
+    <h1>Yazka Hilal<br><span>Al Fath.</span></h1>
+    <p class="lead">Mahasiswa dengan latar pendidikan pesantren, pengalaman mengajar Al-Qur’an, serta ketertarikan pada desain media sosial dan komunikasi. Senang belajar, berkolaborasi, dan bertumbuh melalui pengalaman baru.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#karya">Lihat Karya <span>↗</span></a>
+      <a class="btn secondary" href="https://www.instagram.com/yahlal_/" target="_blank" rel="noopener">Instagram ↗</a>
+    </div>
+    <div class="meta">
+      <div><strong>2023—2026</strong>Universitas Al-Ahgaff</div>
+      <div><strong>IKDAR Yaman</strong>Social Media Designer</div>
+    </div>
+  </div>
+  <div class="photo-frame">
+    <img src="assets/profile.webp" alt="Foto profil Yazka Hilal Al Fath">
+    <div class="photo-note"><b>Open to learn & collaborate</b>Komunikasi · Kreativitas · Kolaborasi</div>
+  </div>
+</div>
+
+<section id="tentang">
+<div class="wrap">
+  <div class="section-head"><div><div class="kicker">01 / Tentang Saya</div><h2>Belajar, bertumbuh,<br>dan memberi kontribusi.</h2></div><p class="section-desc">Perpaduan pengalaman pendidikan, pengabdian, organisasi, dan kreativitas digital.</p></div>
+  <div class="about-grid">
+    <p class="about-copy">Saya merupakan mahasiswa dengan latar pendidikan pondok pesantren dan pengalaman satu tahun mengabdi sebagai pengajar Baca Tulis Al-Qur’an di SDIT. Pengalaman tersebut membentuk kedisiplinan, kemampuan komunikasi, manajemen waktu, serta tanggung jawab dalam menjalankan tugas.<br><br>Saya memiliki kemauan untuk terus belajar, terbuka terhadap pengalaman baru, dan berusaha memberikan kontribusi terbaik dalam setiap pekerjaan yang dijalani.</p>
+    <div class="quote">“Terus belajar, menjaga tanggung jawab, dan menghadirkan kontribusi yang bermanfaat dalam setiap kesempatan.”</div>
+  </div>
+  <div class="skill-grid">
+    <div class="skill"><small>01</small><b>Social Media Design</b></div>
+    <div class="skill"><small>02</small><b>Basic Video Editing</b></div>
+    <div class="skill"><small>03</small><b>Communication</b></div>
+    <div class="skill"><small>04</small><b>Teamwork</b></div>
+  </div>
+</div>
+</section>
+
+<section id="perjalanan">
+<div class="wrap">
+  <div class="section-head"><div><div class="kicker">02 / Perjalanan</div><h2>Pendidikan & pengalaman.</h2></div><p class="section-desc">Tahapan pendidikan dan pengalaman yang membentuk perjalanan saya hingga saat ini.</p></div>
+  <div class="timeline">
+    <article class="timeline-card"><span class="period">2023 — 2026</span><h3>Universitas Al-Ahgaff</h3><p>Melanjutkan pendidikan tinggi di Universitas Al-Ahgaff, Yaman.</p></article>
+    <article class="timeline-card"><span class="period">2022 — 2023</span><h3>Guru — SDIT Al Itqon Balaraja</h3><p>Pengalaman mengajar Baca Tulis Al-Qur’an selama satu tahun.</p></article>
+    <article class="timeline-card"><span class="period">2016 — 2022</span><h3>Pondok Pesantren Daarul Rahman</h3><p>Menempuh pendidikan dengan lingkungan pembelajaran pesantren.</p></article>
+    <article class="timeline-card"><span class="period">2021 — 2022</span><h3>Bagian Keamanan Pondok</h3><p>Berorganisasi dan menjalankan tanggung jawab di bidang keamanan.</p></article>
+  </div>
+  <div class="org-list">
+    <div class="org"><b>Anggota LD PCINU Yaman</b><span>2025 — 2027</span></div>
+    <div class="org"><b>Social Media Designer — IKDAR Yaman</b><span>Desain konten</span></div>
+  </div>
+</div>
+</section>
+
+<section id="karya">
+<div class="wrap">
+  <div class="section-head"><div><div class="kicker">03 / Pilihan Karya</div><h2>Kreativitas dalam visual.</h2></div><p class="section-desc">Dokumentasi tampilan akun media sosial IKDAR Yaman sebagai salah satu ruang kontribusi desain.</p></div>
+  <article class="work-card">
+    <div class="work-image"><img src="assets/ikdar-yaman-instagram.webp" alt="Tampilan feed Instagram IKDAR Yaman"></div>
+    <div class="work-copy">
+      <div class="kicker">Social Media Design</div>
+      <h3>Konten visual<br>IKDAR Yaman</h3>
+      <p>Terlibat sebagai desainer media sosial dengan konten seputar informasi organisasi, dokumentasi kegiatan, serta publikasi ucapan dan apresiasi.</p>
+      <div><span class="tag">Content Design</span><span class="tag">Visual Communication</span><span class="tag">Instagram</span></div>
+      <p style="margin-top:22px"><a class="btn" href="https://www.instagram.com/ikdar_yaman/" target="_blank" rel="noopener">Kunjungi Instagram ↗</a></p>
+    </div>
+  </article>
+</div>
+</section>
+
+<section class="contact" id="kontak">
+<div class="wrap">
+  <div class="kicker">04 / Mari Terhubung</div>
+  <h2>Terbuka untuk kesempatan dan kolaborasi baru.</h2>
+  <p>Silakan hubungi saya untuk berdiskusi, bertukar ide, atau menjajaki kesempatan kerja sama.</p>
+  <div class="contact-row">
+    <div><div style="font-weight:700">Yazka Hilal Al Fath</div><div style="font-size:13px;color:#c0ccdc">hilalalfath94@gmail.com</div></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="https://wa.me/6285772019984" target="_blank" rel="noopener">WhatsApp ↗</a><a class="btn secondary" href="mailto:hilalalfath94@gmail.com">Email ↗</a></div>
+  </div>
+</div>
+</section>
+</main>
+<footer><div class="wrap footer-inner"><span>© 2026 Yazka Hilal Al Fath</span><span>Designed with care · Personal Portfolio</span></div></footer>
+</body>
+</html>

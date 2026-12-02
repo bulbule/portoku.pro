@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0e131b">
+<meta name="theme-color" content="#1E293B">
 <title>Sudutcerita — Muhammad Dava Ramadhan | Photographer</title>
 <meta name="description" content="Muhammad Dava Ramadhan — photographer. Mengabadikan momen kecil dan cerita besar melalui foto wedding, wisuda, dan acara spesial.">
 <meta property="og:title" content="Sudutcerita — Muhammad Dava Ramadhan">
@@ -14,10 +14,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0e131b;--bg2:#141b26;--card:#18202d;--ink:#f4f1ec;--muted:#9aa5b5;--soft:#E5E7EB;--gold:#d9b98c;--gold-ink:#2b2012;--line:#ffffff14;--serif:"Playfair Display",Georgia,serif;--sans:"DM Sans",system-ui,sans-serif}
+:root{--bg:#1E293B;--bg2:#172131;--card:#26344a;--ink:#E5E7EB;--muted:#9aa8bb;--soft:#E5E7EB;--gold:#FFFFFF;--gold-ink:#1E293B;--line:#ffffff1a;--serif:"Playfair Display",Georgia,serif;--sans:"DM Sans",system-ui,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.65;overflow-x:clip}
-body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+body:after{content:none;position:fixed;inset:0;pointer-events:none;z-index:100;opacity:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button{font:inherit;color:inherit}
 .wrap{width:min(1180px,calc(100% - 40px));margin:auto}
 .i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -25,7 +25,7 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button{fon
 
 /* nav */
 .nav{position:sticky;top:12px;z-index:60;margin-top:12px}
-.nav-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 20px;border-radius:99px;background:#0e131bb3;border:1px solid var(--line);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 20px;border-radius:99px;background:#1E293Bc7;border:1px solid var(--line);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3)}
 .brand{font:600 21px var(--serif);letter-spacing:-.4px}.brand em{color:var(--gold)}
 .links{display:flex;gap:2px;font-size:14px;color:var(--muted)}
 .links a{padding:8px 14px;border-radius:99px;transition:.2s}.links a:hover{color:var(--ink);background:#ffffff0d}
@@ -72,7 +72,7 @@ h1 em{display:block;color:var(--gold)}
 @keyframes blink{50%{opacity:.25}}
 
 /* film strip */
-.film{padding:16px 0;background:#090d13;border-block:1px solid var(--line);overflow:hidden}
+.film{padding:16px 0;background:var(--bg2);border-block:1px solid var(--line);overflow:hidden}
 .film-track{display:flex;gap:12px;width:max-content;animation:roll 55s linear infinite}
 .film:hover .film-track{animation-play-state:paused}
 .film img{height:150px;width:auto;border-radius:10px;filter:saturate(.9)}
@@ -96,6 +96,10 @@ h2 em{color:var(--gold)}
 .sig img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:center 25%}
 .sig b{font:600 17px var(--serif);display:block}.sig small{color:var(--muted)}
 
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:22px}
+.tools-label{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-right:6px}
+.tools span:not(.tools-label){display:inline-flex;align-items:center;gap:9px;padding:6px 14px 6px 6px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:14px}
+.tools b{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#fff;color:#1E293B;font-size:12px}
 /* gallery */
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
 .filters button{padding:10px 18px;border-radius:99px;background:transparent;border:1px solid #ffffff24;font-size:14px;cursor:pointer;transition:.25s;color:var(--muted)}
@@ -106,7 +110,7 @@ h2 em{color:var(--gold)}
 .shot{position:relative;break-inside:avoid;margin:0 0 16px;border-radius:18px;overflow:hidden;cursor:zoom-in;background:var(--card);display:block;width:100%;padding:0;border:0;transition:opacity .4s,transform .4s}
 .shot img{width:100%;height:auto;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
 .shot:hover img{transform:scale(1.05)}
-.shot figcaption{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px 10px 14px;border-radius:14px;background:#0e131bb8;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:13px;text-align:left;transform:translateY(8px);opacity:0;transition:.35s}
+.shot figcaption{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px 10px 14px;border-radius:14px;background:#1E293Bc7;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:13px;text-align:left;transform:translateY(8px);opacity:0;transition:.35s}
 .shot figcaption b{font:600 15px var(--serif);display:block;color:#fff}.shot figcaption small{color:var(--muted)}
 .shot figcaption .i{color:var(--gold)}
 .shot:hover figcaption,.shot:focus-visible figcaption{transform:none;opacity:1}
@@ -115,7 +119,7 @@ h2 em{color:var(--gold)}
 /* statement */
 .statement{position:relative;overflow:hidden;padding:150px 0;text-align:center}
 .statement img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28;filter:grayscale(1)}
-.statement:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,#0e131b66,var(--bg) 78%);z-index:1}
+.statement:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,#1E293B66,var(--bg) 78%);z-index:1}
 .statement .wrap{position:relative;z-index:2}
 .statement blockquote{font:500 clamp(30px,5vw,62px)/1.18 var(--serif);letter-spacing:-.02em;max-width:940px;margin:22px auto 0}
 .statement blockquote em{color:var(--gold)}
@@ -124,7 +128,7 @@ h2 em{color:var(--gold)}
 .svc{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .card{position:relative;min-height:440px;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:26px;isolation:isolate}
 .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
-.card:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0e131b1a 20%,#0e131bf0 88%)}
+.card:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#1E293B1a 20%,#1E293Bf2 88%)}
 .card:hover img{transform:scale(1.06)}
 .num{position:absolute;top:22px;left:24px;font:500 15px var(--serif);color:#fff;display:flex;align-items:center;gap:10px}
 .num .ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#ffffff1f;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #ffffff33}
@@ -134,17 +138,17 @@ h2 em{color:var(--gold)}
 /* contact */
 .contact{padding-top:0}
 .cta{position:relative;overflow:hidden;border-radius:36px;background:var(--soft);color:#1E293B;padding:70px 60px;display:grid;grid-template-columns:1.25fr 1fr;gap:50px;align-items:center}
-.cta .kicker{color:#7a5a2f}.cta .kicker:before{background:#7a5a2f}
-.cta h2{font-size:clamp(38px,5vw,66px)}.cta h2 em{color:#8a6533}
+.cta .kicker{color:#475569}.cta .kicker:before{background:#475569}
+.cta h2{font-size:clamp(38px,5vw,66px)}.cta h2 em{color:#1E293B}
 .cta p{color:#475569;margin:18px 0 0;max-width:470px;font-size:16px}
 .cta:before{content:"";position:absolute;width:360px;height:360px;right:-120px;top:-150px;border-radius:50%;border:1px solid #1E293B1f;box-shadow:0 0 0 50px #ffffff55,0 0 0 51px #1E293B14}
 .channels{position:relative;display:grid;gap:12px}
 .ch{display:flex;align-items:center;gap:15px;padding:16px 16px 16px 18px;border-radius:20px;background:#fff;box-shadow:0 1px 0 #1E293B0f;transition:transform .25s,box-shadow .25s}
 .ch:hover{transform:translateY(-3px);box-shadow:0 16px 30px #1E293B1f}
-.ch .ic{width:46px;height:46px;border-radius:14px;background:#1E293B;color:var(--gold);display:grid;place-items:center;flex:none}
+.ch .ic{width:46px;height:46px;border-radius:14px;background:#1E293B;color:#fff;display:grid;place-items:center;flex:none}
 .ch b{display:block;font:700 15px var(--sans)}.ch small{color:#64748b;font-size:13px}
 .ch .go{margin-left:auto;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#f1f2f4;transition:transform .35s}
-.ch:hover .go{transform:rotate(-45deg);background:var(--gold)}
+.ch:hover .go{transform:rotate(-45deg);background:#1E293B;color:#fff}
 footer{padding:34px 0 46px;color:var(--muted);font-size:13px}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .foot strong{font:600 22px var(--serif);color:var(--ink)}.foot strong em{color:var(--gold)}
@@ -156,7 +160,7 @@ footer{padding:34px 0 46px;color:var(--muted);font-size:13px}
 @keyframes ring{from{transform:scale(1);opacity:.7}to{transform:scale(1.6);opacity:0}}
 
 /* lightbox */
-.lb{position:fixed;inset:0;z-index:120;background:#06090ef2;display:none;flex-direction:column;align-items:center;justify-content:center;padding:70px 16px 90px}
+.lb{position:fixed;inset:0;z-index:120;background:#111827f5;display:none;flex-direction:column;align-items:center;justify-content:center;padding:70px 16px 90px}
 .lb.open{display:flex}
 .lb img{max-width:min(1100px,100%);max-height:100%;object-fit:contain;border-radius:10px;user-select:none}
 .lb-top{position:absolute;top:16px;left:20px;right:16px;display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted)}
@@ -234,7 +238,7 @@ footer{padding:34px 0 46px;color:var(--muted);font-size:13px}
         <div class="print p2"><img src="images/prewed-1.jpg" alt="" width="1199" height="1800"></div>
         <div class="main-print">
           <img src="images/dava-profile.webp" alt="Muhammad Dava Ramadhan" width="1088" height="1446" fetchpriority="high">
-          <div class="cap"><div><b>Dava Ramadhan</b>Founder sudutcerita</div><span class="rec">Rec</span></div>
+          <div class="cap"><div><b>Dava Ramadhan</b>Founder sudutcerita</div></div>
         </div>
       </div>
     </div>
@@ -260,9 +264,10 @@ footer{padding:34px 0 46px;color:var(--muted);font-size:13px}
         <div class="about-copy">
           <p>Halo, aku Muhammad Dava Ramadhan. Aku fotografer yang percaya bahwa momen kecil sering kali menyimpan cerita paling besar. Dari cahaya sore yang jatuh di sudut jalan sampai tawa spontan di tengah keramaian, aku suka menangkap hal-hal yang sering terlewat oleh mata.</p>
           <p>Berawal dari hobi, kini fotografi jadi bagian penting dalam hidupku. Selain memotret untuk kesenangan pribadi, aku juga melayani foto wedding, wisuda, dan berbagai acara spesial lainnya.</p>
-          <p>Hari-hari seperti itu hanya terjadi sekali, jadi hasil fotonya harus bisa dikenang bertahun-tahun ke depan.</p>
+          <p>Bagiku, hari-hari seperti itu hanya terjadi sekali, jadi hasil fotonya harus bisa dikenang bertahun-tahun ke depan.</p>
         </div>
         <div class="sig"><img src="images/dava-profile.webp" alt="" loading="lazy"><div><b>Dava Ramadhan</b><small>Photographer · sudutcerita</small></div></div>
+        <div class="tools"><span class="tools-label">Tools</span><span><b>Ps</b>Adobe Photoshop</span><span><b>Pr</b>Adobe Premiere Pro</span></div>
       </div>
     </div>
   </section>
@@ -308,7 +313,7 @@ footer{padding:34px 0 46px;color:var(--muted);font-size:13px}
   <section class="contact" id="kontak">
     <div class="wrap">
       <div class="cta rv">
-        <div><span class="kicker">Let's make a memory</span><h2>Ada momen yang ingin kamu <em>abadikan?</em></h2><p>Ceritakan rencana dan tanggal acaramu. Kita diskusikan konsep yang paling pas untuk ceritamu.</p></div>
+        <div><span class="kicker">Let's make a memory</span><h2>Ada momen yang ingin kamu <em>abadikan?</em></h2><p>Yuk, abadikan momenmu bersamaku. Hubungi aku untuk diskusi dan cek ketersediaan tanggal.</p></div>
         <div class="channels">
           <a class="ch" href="https://wa.me/6285691710566?text=Halo%20Dava%2C%20aku%20ingin%20diskusi%20dan%20cek%20ketersediaan%20tanggal." target="_blank" rel="noopener"><span class="ic"><svg class="i"><use href="#chat"/></svg></span><div><b>WhatsApp</b><small>Cek ketersediaan tanggal</small></div><span class="go"><svg class="i"><use href="#arrow"/></svg></span></a>
           <a class="ch" href="https://instagram.com/davarmdhn2612" target="_blank" rel="noopener"><span class="ic"><svg class="i"><use href="#ig"/></svg></span><div><b>Instagram</b><small>@davarmdhn2612</small></div><span class="go"><svg class="i"><use href="#arrow"/></svg></span></a>

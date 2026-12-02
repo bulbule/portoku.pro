@@ -289,6 +289,9 @@
     .lay-editorial .lp-text p { grid-row:2; margin:14px 14px 10px; }
     .lay-editorial .lp-btn { grid-row:3; justify-self:start; margin:0 14px; }
     .lp-back { display:none; }
+    .lp-namewrap { width:fit-content; max-width:100%; }
+    .lp-line { display:none; }
+    .lay-editorial .lp-line { display:block; height:3px; width:100%; margin-top:8px; border-radius:3px; background:var(--acc); }
     /* Bento: kotak foto, kotak nama, kotak keahlian */
     .lay-bento .lp-hero { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
     .lay-bento .lp-photo { grid-column:1/-1; width:100%; aspect-ratio:16/12; }
@@ -565,7 +568,7 @@
               <div class="lp-nav"><b id="lpBrand">nama.</b><span class="lp-pill" id="lpPill">Hubungi</span></div>
               <div class="lp-hero">
                 <div class="lp-photo" id="lpPhoto"><span id="lpInitials">NK</span><img class="lp-back" id="lpBack" alt="" hidden><img id="lpImg" alt="" hidden></div>
-                <div class="lp-text"><div class="lp-title"><span class="lp-role" id="lpRole">Profesi</span><h3 id="lpName">Nama Kamu</h3></div><p id="lpBio">Deskripsi singkat tentang dirimu akan tampil di sini.</p><span class="lp-btn" id="lpBtn">Lihat Karya <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+                <div class="lp-text"><div class="lp-title"><span class="lp-role" id="lpRole">Profesi</span><div class="lp-namewrap"><h3 id="lpName">Nama Kamu</h3><i class="lp-line"></i></div></div><p id="lpBio">Deskripsi singkat tentang dirimu akan tampil di sini.</p><span class="lp-btn" id="lpBtn">Lihat Karya <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
                 <div class="lp-chips" id="lpChips"></div>
               </div>
             </div>
@@ -581,6 +584,6 @@
     <div class="footer">PORTOKU.PRO · YOUR STORY, PROFESSIONALLY PRESENTED</div>
   </main>
 
-  <script src="form.js?v=20261203j"></script>
+  <script src="form.js?v=20261203k"></script>
 </body>
 </html>

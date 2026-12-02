@@ -20,19 +20,19 @@ const CONFIG = {
 };
 const PRESETS = [
   ["Ocean Fresh", "#F8FCFF", "#1558D6", "#C6F36B"],
-  ["Midnight", "#0F172A", "#38BDF8", "#F472B6"],
+  ["Navy Orange", "#002347", "#F97316", "#F8FAFC"],
   ["Sunset", "#FFF7ED", "#EA580C", "#FBBF24"],
   ["Forest", "#F0FDF4", "#166534", "#A3E635"],
   ["Monokrom", "#FFFFFF", "#111827", "#9CA3AF"],
   ["Rose", "#FFF1F2", "#BE185D", "#FDA4AF"],
   ["Lavender", "#F5F3FF", "#6D28D9", "#C4B5FD"],
-  ["Mocha", "#FAF7F2", "#7C4A2D", "#D6C2A1"]
+  ["Burgundy", "#7B1E2E", "#F5EDE3", "#F8FAFC"]
 ];
 // Gaya cepat: [tata letak, huruf, background, pendamping (tombol), aksen]
 const QUICK_STYLES = {
   "Minimalis profesional": ["Split Klasik", "Sans Serif", "#F8FCFF", "#1558D6", "#C6F36B"],
-  "Modern kreatif": ["Bento Grid", "Display / Decorative", "#0F172A", "#38BDF8", "#F472B6"],
-  "Elegan premium": ["Panggung Tengah", "Serif", "#F5EDE3", "#7B1E2E", "#FFFFFF"],     // krem, burgundy, putih
+  "Modern kreatif": ["Bento Grid", "Display / Decorative", "#002347", "#F97316", "#F8FAFC"],   // navy, oranye, off-white
+  "Elegan premium": ["Panggung Tengah", "Serif", "#7B1E2E", "#F5EDE3", "#F8FAFC"],     // burgundy, krem, off-white
   "Dark modern": ["Editorial Foto Penuh", "Sans Serif", "#111827", "#F8FAFC", "#22D3EE"]
 };
 const STEP_INFO = [
@@ -68,7 +68,7 @@ const clientToken = (crypto.randomUUID ? crypto.randomUUID() : fallbackUuid());
 
 const palette = [
   ["Putih", "#FFFFFF"], ["Off-white", "#F8FAFC"], ["Abu muda", "#E5E7EB"], ["Abu", "#9CA3AF"],
-  ["Hitam", "#111827"], ["Navy", "#1E293B"], ["Merah", "#EF4444"], ["Maroon", "#7F1D1D"],
+  ["Hitam", "#111827"], ["Navy", "#002347"], ["Merah", "#EF4444"], ["Burgundy", "#7B1E2E"], ["Maroon", "#7F1D1D"],
   ["Oranye", "#F97316"], ["Kuning", "#FACC15"], ["Olive", "#737C36"], ["Hijau", "#16A34A"],
   ["Forest", "#166534"], ["Mint", "#A7F3D0"], ["Teal", "#0F766E"], ["Cyan", "#06B6D4"],
   ["Biru", "#3B82F6"], ["Royal blue", "#1D4ED8"], ["Sky blue", "#7DD3FC"], ["Ungu", "#8B5CF6"],

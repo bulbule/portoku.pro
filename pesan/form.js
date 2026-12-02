@@ -125,31 +125,45 @@ function initials(name) {
   if (!parts.length) return "NK";
   return (parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase();
 }
+function luminance(hex) {
+  const h = hex.replace("#", "");
+  const c = [0, 2, 4].map(i => { const v = parseInt(h.substr(i, 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+}
+function contrast(a, b) {
+  const l1 = luminance(a), l2 = luminance(b);
+  return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+}
+const FONT_CLASS = { "Script": "f-script", "Display / Decorative": "f-display", "Monospace": "f-mono" };
 function updatePreview() {
   const bg = el("backgroundColor").value, secondary = el("secondaryColor").value, accent = el("accentColor").value;
-  const font = FONT_STACKS[checkedRadio("fontStyle")] || FONT_STACKS["Sans Serif"];
+  const fontName = checkedRadio("fontStyle") || "Sans Serif";
+  const font = FONT_STACKS[fontName] || FONT_STACKS["Sans Serif"];
+  const layout = LAYOUTS[checkedRadio("layout")] || "split";
   const name = val("name") || "Nama Kamu";
   const bio = val("bio") || "Deskripsi singkat tentang dirimu akan tampil di sini.";
+  const text = readableText(bg);
+  // Warna pendamping dipakai untuk judul hanya kalau cukup kontras dengan background.
+  const heading = contrast(secondary, bg) >= 3 ? secondary : text;
   const site = el("lpSite");
-  site.className = "lp-site lay-" + (LAYOUTS[checkedRadio("layout")] || "split") +
+  site.className = "lp-site lay-" + layout + (FONT_CLASS[fontName] ? " " + FONT_CLASS[fontName] : "") +
     (el("glassEffect").checked ? " glass" : "") + (cutoutFile && el("removeBg").checked ? " cutout" : "");
   site.style.setProperty("--acc", accent);
   site.style.setProperty("--sec", secondary);
-  const chips = val("skills").split(/[,\n;]+/).map(x => x.trim()).filter(Boolean).slice(0, 4);
-  el("lpChips").innerHTML = (chips.length ? chips : [checkedRadio("designStyle") || "Portofolio"]).map(c => "<span>" + escapeHtml(c.slice(0, 28)) + "</span>").join("");
   site.style.background = bg;
-  site.style.color = readableText(bg);
+  site.style.color = text;
   site.style.fontFamily = font.b;
+  const chips = val("skills").split(/[,\n;]+/).map(x => x.trim()).filter(Boolean).slice(0, 4);
+  el("lpChips").innerHTML = (chips.length ? chips : [val("profession") || "Portofolio"]).map(c => "<span>" + escapeHtml(c.length > 22 ? c.slice(0, 21) + "…" : c) + "</span>").join("");
   el("lpUrl").textContent = (val("slug") || "namakamu") + ".portoku.pro";
   el("lpBrand").textContent = name.split(/\s+/)[0].toLowerCase() + ".";
-  el("lpBrand").style.cssText = "color:" + secondary + ";font-family:" + font.h;
+  el("lpBrand").style.cssText = "font-family:" + font.h + ";color:" + (layout === "editorial" ? "#fff" : heading);
   el("lpName").textContent = name;
-  el("lpName").style.cssText = "color:" + secondary + ";font-family:" + font.h;
+  el("lpName").style.cssText = "color:" + heading + ";font-family:" + font.h;
   el("lpRole").textContent = val("profession");
-  el("lpRole").style.color = secondary;
-  el("lpBio").textContent = bio.length > 150 ? bio.slice(0, 150).trim() + "…" : bio;
+  el("lpRole").style.color = heading;
+  el("lpBio").textContent = bio;
   ["lpPill", "lpBtn"].forEach(id => { el(id).style.background = accent; el(id).style.color = readableText(accent); });
-  el("lpPhoto").style.borderColor = accent;
   el("lpPhoto").style.background = secondary;
   el("lpInitials").textContent = initials(name);
   el("lpInitials").style.color = readableText(secondary);
@@ -662,7 +676,7 @@ el("donationProof").addEventListener("change", () => { renderFileList("donationP
 // QRIS: tampilkan gambar kalau file-nya sudah diunggah, kalau belum tampil "segera hadir".
 (function loadQris() {
   const img = el("qrisImg");
-  img.onload = () => { img.hidden = false; el("qrisEmpty").hidden = true; };
+  img.onload = () => { img.hidden = false; el("qrisEmpty").hidden = true; el("qrisSave").hidden = false; };
   img.onerror = () => { img.hidden = true; el("qrisEmpty").hidden = false; };
   img.src = CONFIG.QRIS_IMAGE;
 })();

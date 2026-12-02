@@ -134,7 +134,7 @@ document.getElementById("chatWa").href = waLink();
 (function qris() {
   const img = document.getElementById("qrisLanding");
   if (!img) return;
-  img.onload = () => { img.hidden = false; document.getElementById("qrisLandingEmpty").hidden = true; };
+  img.onload = () => { img.hidden = false; document.getElementById("qrisLandingEmpty").hidden = true; document.getElementById("qrisLandingSave").hidden = false; };
   img.onerror = () => { img.hidden = true; };
   img.src = CONFIG.QRIS_IMAGE;
 })();

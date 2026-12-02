@@ -1,7 +1,7 @@
 const OWNER = "bulbule";
 const REPO = "portoku.pro";
 const BRANCH = "main";
-const CACHE_VERSION = "20261202-4";
+const CACHE_VERSION = "20261202-5";
 const ROOT_HOSTS = new Set(["portoku.pro", "www.portoku.pro"]);
 
 const CUSTOMERS = {
@@ -73,7 +73,7 @@ export default {
     let response = await cache.match(cacheKey);
 
     if (!response) {
-      const upstream = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${filePath}?v=${CACHE_VERSION}`;
+      const upstream = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${filePath}?v=${Date.now()}`;
       const origin = await fetch(upstream, {
         headers: { "User-Agent": "Portoku-Edge/1.0" },
         cf: { cacheTtl: 300, cacheEverything: true }

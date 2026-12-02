@@ -143,13 +143,16 @@ function updatePreview() {
   const name = val("name") || "Nama Kamu";
   const bio = val("bio") || "Deskripsi singkat tentang dirimu akan tampil di sini.";
   const text = readableText(bg);
-  // Warna pendamping dipakai untuk judul hanya kalau cukup kontras dengan background.
-  const heading = contrast(secondary, bg) >= 3 ? secondary : text;
+  // Warna pendamping = tombol. Warna aksen = bentuk/dekorasi, dan label profesi kalau cukup kontras.
+  const heading = text;
+  const roleColor = contrast(accent, bg) >= 3 ? accent : text;
   const site = el("lpSite");
   site.className = "lp-site lay-" + layout + (FONT_CLASS[fontName] ? " " + FONT_CLASS[fontName] : "") +
     (el("glassEffect").checked ? " glass" : "") + (cutoutFile && el("removeBg").checked ? " cutout" : "");
   site.style.setProperty("--acc", accent);
   site.style.setProperty("--sec", secondary);
+  site.style.setProperty("--on-sec", readableText(secondary));
+  site.style.setProperty("--bgc", bg);
   site.style.background = bg;
   site.style.color = text;
   site.style.fontFamily = font.b;
@@ -161,20 +164,22 @@ function updatePreview() {
   el("lpName").textContent = name;
   el("lpName").style.cssText = "color:" + heading + ";font-family:" + font.h;
   el("lpRole").textContent = val("profession");
-  el("lpRole").style.color = heading;
+  el("lpRole").style.color = roleColor;
   el("lpBio").textContent = bio;
-  ["lpPill", "lpBtn"].forEach(id => { el(id).style.background = accent; el(id).style.color = readableText(accent); });
-  el("lpPhoto").style.background = secondary;
+  ["lpPill", "lpBtn"].forEach(id => { el(id).style.background = secondary; el(id).style.color = readableText(secondary); });
+  el("lpPhoto").style.background = accent;
   el("lpInitials").textContent = initials(name);
-  el("lpInitials").style.color = readableText(secondary);
+  el("lpInitials").style.color = readableText(accent);
 }
 function setPreviewPhoto() {
   const file = el("profilePhoto").files[0];
   if (photoUrl) { URL.revokeObjectURL(photoUrl); photoUrl = null; }
-  const img = el("lpImg");
-  if (cutoutFile && el("removeBg").checked && cutoutUrl) { img.src = cutoutUrl; img.hidden = false; }
-  else if (file && isImage(file)) { photoUrl = URL.createObjectURL(file); img.src = photoUrl; img.hidden = false; }
-  else { img.removeAttribute("src"); img.hidden = true; }
+  const img = el("lpImg"), back = el("lpBack");
+  if (file && isImage(file)) photoUrl = URL.createObjectURL(file);
+  const useCut = cutoutFile && el("removeBg").checked && cutoutUrl;
+  if (useCut) { img.src = cutoutUrl; img.hidden = false; back.src = photoUrl; back.hidden = false; }
+  else if (photoUrl) { img.src = photoUrl; img.hidden = false; back.removeAttribute("src"); back.hidden = true; }
+  else { img.removeAttribute("src"); img.hidden = true; back.removeAttribute("src"); back.hidden = true; }
   el("lpInitials").hidden = !img.hidden;
   updatePreview();
 }

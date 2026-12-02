@@ -10,7 +10,20 @@ const CONFIG = {
   MAX_FILES: 5,
   MAX_SOCIALS: 8,
   IMAGE_MAX_SIDE: 2200,        // sisi terpanjang foto setelah dikecilkan (px)
-  IMAGE_COMPRESS_ABOVE: 1.2 * 1024 * 1024
+  IMAGE_COMPRESS_ABOVE: 1.2 * 1024 * 1024,
+  // Gambar QRIS donasi. Upload file-nya ke repo di assets/qris.png (boleh .jpg, ubah di sini).
+  QRIS_IMAGE: "../assets/qris.png"
+};
+
+// Font per jenis: judul (h) dan teks isi (b). Nama font tidak ditampilkan ke customer.
+const SANS = "'Plus Jakarta Sans',system-ui,sans-serif";
+const FONT_STACKS = {
+  "Sans Serif": { h: SANS, b: SANS },
+  "Serif": { h: "'Lora',Georgia,serif", b: "'Lora',Georgia,serif" },
+  "Slab Serif": { h: "'Roboto Slab',Rockwell,serif", b: SANS },
+  "Script": { h: "'Dancing Script',cursive", b: SANS },
+  "Display / Decorative": { h: "'Abril Fatface',serif", b: SANS },
+  "Monospace": { h: "'JetBrains Mono',ui-monospace,monospace", b: "'JetBrains Mono',ui-monospace,monospace" }
 };
 
 const ALLOWED = ["image/jpeg", "image/png", "image/webp", "application/pdf"];
@@ -97,18 +110,41 @@ function readableText(hex) {
   const r = parseInt(h.substr(0, 2), 16), g = parseInt(h.substr(2, 2), 16), b = parseInt(h.substr(4, 2), 16);
   return (0.299 * r + 0.587 * g + 0.114 * b) > 155 ? "#17231B" : "#FFFFFF";
 }
+let photoUrl = null;
+function initials(name) {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return "NK";
+  return (parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase();
+}
 function updatePreview() {
   const bg = el("backgroundColor").value, secondary = el("secondaryColor").value, accent = el("accentColor").value;
-  el("themePreview").style.background = bg;
-  el("previewNav").style.background = secondary;
-  el("previewNav").style.color = readableText(secondary);
-  el("previewContact").style.background = accent;
-  el("previewContact").style.color = readableText(accent);
-  el("previewBody").style.color = secondary;
-  el("previewTitle").style.color = secondary;
-  el("previewText").style.color = secondary;
-  el("previewButton").style.background = accent;
-  el("previewButton").style.color = readableText(accent);
+  const font = FONT_STACKS[checkedRadio("fontStyle")] || FONT_STACKS["Sans Serif"];
+  const name = val("name") || "Nama Kamu";
+  const bio = val("bio") || "Deskripsi singkat tentang dirimu akan tampil di sini.";
+  const site = el("lpSite");
+  site.style.background = bg;
+  site.style.color = readableText(bg);
+  site.style.fontFamily = font.b;
+  el("lpUrl").textContent = (val("slug") || "namakamu") + ".portoku.pro";
+  el("lpBrand").textContent = name.split(/\s+/)[0].toLowerCase() + ".";
+  el("lpBrand").style.cssText = "color:" + secondary + ";font-family:" + font.h;
+  el("lpName").textContent = name;
+  el("lpName").style.cssText = "color:" + secondary + ";font-family:" + font.h;
+  el("lpRole").textContent = val("profession");
+  el("lpRole").style.color = secondary;
+  el("lpBio").textContent = bio.length > 150 ? bio.slice(0, 150).trim() + "…" : bio;
+  ["lpPill", "lpBtn"].forEach(id => { el(id).style.background = accent; el(id).style.color = readableText(accent); });
+  el("lpPhoto").style.borderColor = accent;
+  el("lpPhoto").style.background = secondary;
+  el("lpInitials").textContent = initials(name);
+  el("lpInitials").style.color = readableText(secondary);
+}
+function setPreviewPhoto() {
+  const file = el("profilePhoto").files[0];
+  if (photoUrl) { URL.revokeObjectURL(photoUrl); photoUrl = null; }
+  const img = el("lpImg");
+  if (file && isImage(file)) { photoUrl = URL.createObjectURL(file); img.src = photoUrl; img.hidden = false; }
+  else { img.removeAttribute("src"); img.hidden = true; }
 }
 
 /* ---------- media sosial (banyak link) ---------- */
@@ -174,6 +210,8 @@ function updateProgress() {
   el("nextBtn").style.display = currentStep === 4 ? "none" : "inline-block";
   el("submitBtn").style.display = currentStep === 4 ? "inline-block" : "none";
   if (currentStep === 4) renderSummary();
+  el("livePreview").classList.toggle("show", currentStep >= 2);
+  if (currentStep >= 2) updatePreview();
   clearStatus();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -214,19 +252,26 @@ function renderSummary() {
     ["Pengalaman", val("experience") || "—"],
     ["Keahlian", val("skills") || "—"],
     ["Media sosial", socials.length ? socials.map(s => s.platform + "\n" + s.url).join("\n\n") : "—"],
-    ["Paket", checkedRadio("packageName")],
+    ["Donasi", donationLabel()],
     ["Gaya desain", checkedRadio("designStyle") || "Rekomendasi Portoku"],
+    ["Jenis huruf", checkedRadio("fontStyle") || "Sans Serif"],
     ["Background", el("backgroundColor").value.toUpperCase()],
     ["Warna pendamping", el("secondaryColor").value.toUpperCase()],
     ["Warna aksen", el("accentColor").value.toUpperCase()],
     ["Catatan desain", val("designNotes") || "—"],
     ["Foto profil", el("profilePhoto").files[0] ? el("profilePhoto").files[0].name : "Tidak ada"],
-    ["Berkas pendukung", el("referenceFiles").files.length ? Array.from(el("referenceFiles").files).map(f => f.name).join(", ") : "Tidak ada"]
+    ["Berkas pendukung", el("referenceFiles").files.length ? Array.from(el("referenceFiles").files).map(f => f.name).join(", ") : "Tidak ada"],
+    ["Bukti donasi", el("donationProof").files[0] ? el("donationProof").files[0].name : "Tidak ada"]
   ];
   el("summary").innerHTML = rows.map(r =>
     '<div class="summary-row"><span>' + escapeHtml(r[0]) + "</span><strong>" + escapeHtml(r[1]) + "</strong></div>").join("");
 }
 
+function isDonor() { return checkedRadio("donation") === "Donatur" || !!el("donationProof").files[0]; }
+function donationLabel() {
+  if (!isDonor()) return "Tanpa donasi (antrean biasa)";
+  return el("donationProof").files[0] ? "Sudah berdonasi, bukti terlampir (prioritas)" : "Sudah berdonasi, tanpa bukti";
+}
 function getFormData() {
   return {
     website: val("website"),
@@ -239,12 +284,16 @@ function getFormData() {
     experience: val("experience"),
     skills: val("skills"),
     socials: readSocials().items,
-    packageName: checkedRadio("packageName"),
+    // Kolom "Paket" di sheet sekarang berisi status donasi.
+    packageName: isDonor() ? "Donatur (prioritas)" : "Gratis",
+    fontStyle: checkedRadio("fontStyle") || "Sans Serif",
+    donation: isDonor() ? "Ya" : "Tidak",
     designStyle: checkedRadio("designStyle") || "Rekomendasi Portoku",
     backgroundColor: el("backgroundColor").value.toUpperCase(),
     secondaryColor: el("secondaryColor").value.toUpperCase(),
     accentColor: el("accentColor").value.toUpperCase(),
-    designNotes: val("designNotes"),
+    // Sampai Apps Script punya kolom Font sendiri, jenis huruf ikut dicatat di Catatan Desain.
+    designNotes: ("Font: " + (checkedRadio("fontStyle") || "Sans Serif") + (val("designNotes") ? "\n" + val("designNotes") : "")),
     consent: el("consent").checked
   };
 }
@@ -255,11 +304,13 @@ function selectedFiles() {
   const photo = el("profilePhoto").files[0];
   if (photo) files.push({ file: photo, category: "Foto profil" });
   Array.from(el("referenceFiles").files).forEach(f => files.push({ file: f, category: "Berkas pendukung" }));
+  const proof = el("donationProof").files[0];
+  if (proof) files.push({ file: proof, category: "Bukti donasi" });
   return files;
 }
 function isImage(file) { return /^image\/(jpeg|png|webp)$/.test(file.type); }
 function validateFiles(files) {
-  if (files.length > CONFIG.MAX_FILES) throw new Error("Maksimal " + CONFIG.MAX_FILES + " file termasuk foto profil.");
+  if (files.length > CONFIG.MAX_FILES) throw new Error("Maksimal " + CONFIG.MAX_FILES + " file termasuk foto profil dan bukti donasi.");
   for (const item of files) {
     const f = item.file;
     if (!ALLOWED.includes(f.type)) throw new Error('Format "' + f.name + '" tidak didukung. Gunakan PDF, JPG, PNG, atau WebP.');
@@ -386,9 +437,10 @@ function showSuccess() {
   document.querySelector(".hero h1").textContent = "Pesananmu sudah kami terima.";
   el("successTitle").textContent = "Terima kasih, " + name + "!";
   el("successText").textContent = "Data portofoliomu berhasil dikirim. Tim Portoku akan meninjau data dan ketersediaan subdomain " +
-    slug + ".portoku.pro sebelum menghubungimu lewat WhatsApp.";
+    slug + ".portoku.pro sebelum menghubungimu lewat WhatsApp." +
+    (isDonor() ? " Terima kasih atas donasinya, pesananmu masuk antrean prioritas." : "");
   const msg = "Halo Portoku.pro, saya " + name + ". Saya baru mengisi form pesanan portofolio (subdomain: " + slug +
-    ".portoku.pro, paket: " + checkedRadio("packageName") + ").";
+    ".portoku.pro" + (isDonor() ? ", sudah berdonasi" : "") + ").";
   el("successWa").href = "https://wa.me/" + CONFIG.WA_NUMBER + "?text=" + encodeURIComponent(msg);
   el("success").classList.add("show");
   el("success").scrollIntoView({ behavior: "smooth", block: "center" });
@@ -407,14 +459,22 @@ el("slug").addEventListener("input", () => {
 el("profilePhoto").addEventListener("change", () => { renderFileList("profilePhoto", "photoList"); checkFilesNow(); });
 el("referenceFiles").addEventListener("change", () => { renderFileList("referenceFiles", "referenceList"); checkFilesNow(); });
 
-// pilih paket otomatis dari tombol di beranda: pesan/?paket=basic | standar | custom
-(function preselectPackage() {
-  const q = (new URLSearchParams(location.search).get("paket") || "").toLowerCase();
-  const map = { basic: "Basic", standar: "Standar", standard: "Standar", custom: "Custom" };
-  if (map[q]) {
-    const r = document.querySelector('input[name="packageName"][value="' + map[q] + '"]');
-    if (r) r.checked = true;
-  }
+["name", "slug", "profession", "bio"].forEach(id => el(id).addEventListener("input", updatePreview));
+el("profession").addEventListener("change", updatePreview);
+document.querySelectorAll('input[name="fontStyle"]').forEach(r => r.addEventListener("change", updatePreview));
+el("profilePhoto").addEventListener("change", setPreviewPhoto);
+document.querySelectorAll('input[name="donation"]').forEach(r => r.addEventListener("change", () => {
+  el("proofField").classList.toggle("show", checkedRadio("donation") === "Donatur");
+  renderSummary();
+}));
+el("donationProof").addEventListener("change", () => { renderFileList("donationProof", "proofList"); checkFilesNow(); renderSummary(); });
+
+// QRIS: tampilkan gambar kalau file-nya sudah diunggah, kalau belum tampil "segera hadir".
+(function loadQris() {
+  const img = el("qrisImg");
+  img.onload = () => { img.hidden = false; el("qrisEmpty").hidden = true; };
+  img.onerror = () => { img.hidden = true; el("qrisEmpty").hidden = false; };
+  img.src = CONFIG.QRIS_IMAGE;
 })();
 
 buildPalettes();

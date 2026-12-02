@@ -11,7 +11,7 @@
    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Lora:wght@500;700&family=Roboto+Slab:wght@600;700&family=Dancing+Script:wght@700&family=Abril+Fatface&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --forest:#1558D6; --forest-2:#087F9C; --lime:#C6F36B; --paper:#F5FBFF;
@@ -146,6 +146,59 @@
     .success .actions { justify-content:center; flex-wrap:wrap; }
     .success a.btn { text-decoration:none; display:inline-block; text-align:center; flex:0 1 auto; }
     .btn-wa { background:#25D366; color:#fff; }
+    /* ===== font, preview, donasi ===== */
+    .font-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+    .font-choice { position:relative; display:block; border:1px solid var(--line); border-radius:14px; padding:14px 12px 12px; cursor:pointer; background:#fff; text-align:center; transition:border .15s,box-shadow .15s; }
+    .font-choice input { position:absolute; opacity:0; pointer-events:none; }
+    .font-choice .fs { display:block; font-size:30px; line-height:1.1; color:var(--ink); margin-bottom:6px; }
+    .font-choice .fw { display:block; font-size:13px; color:#3E5468; margin-bottom:8px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .font-choice strong { display:block; font-size:12px; color:var(--forest); }
+    .font-choice small { display:block; font-size:10.5px; color:var(--muted); margin-top:2px; }
+    .font-choice:has(input:checked) { border-color:#2389E8; background:linear-gradient(135deg,#F0FAFF,#F7FFE7); box-shadow:inset 0 0 0 1px #2389E8,0 5px 18px rgba(35,137,232,.08); }
+    .font-choice:has(input:focus-visible) { outline:2px solid #2389E8; outline-offset:2px; }
+    .ff-serif { font-family:"Lora",Georgia,serif; } .ff-sans { font-family:"Plus Jakarta Sans",system-ui,sans-serif; }
+    .ff-slab { font-family:"Roboto Slab",Rockwell,serif; } .ff-script { font-family:"Dancing Script",cursive; }
+    .ff-display { font-family:"Abril Fatface",serif; } .ff-mono { font-family:"JetBrains Mono",ui-monospace,monospace; }
+    .lp { margin-top:20px; display:none; }
+    .lp.show { display:block; }
+    .lp-head { display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:8px; }
+    .lp-head b { font-size:13px; color:var(--ink); }
+    .lp-head small { font-size:11px; color:var(--muted); }
+    .lp-frame { border:1px solid #CFE2EE; border-radius:16px; overflow:hidden; box-shadow:0 14px 40px rgba(31,111,170,.12); background:#fff; }
+    .lp-bar { display:flex; align-items:center; gap:6px; padding:9px 12px; background:#EEF4F8; border-bottom:1px solid #DCE7EE; }
+    .lp-bar i { width:9px; height:9px; border-radius:50%; background:#C9D6DF; }
+    .lp-bar span { margin-left:8px; flex:1; min-width:0; background:#fff; border-radius:99px; padding:4px 12px; font-size:11px; color:#5B7084; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .lp-site { padding:14px 18px 26px; transition:background .25s,color .25s; }
+    .lp-nav { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:22px; }
+    .lp-nav b { font-size:17px; }
+    .lp-pill,.lp-btn { display:inline-flex; align-items:center; gap:7px; border-radius:99px; padding:7px 14px; font-size:11px; font-weight:800; }
+    .lp-hero { display:grid; grid-template-columns:150px 1fr; gap:22px; align-items:center; }
+    .lp-photo { position:relative; width:150px; aspect-ratio:4/5; border-radius:18px; overflow:hidden; display:grid; place-items:center; border:3px solid; }
+    .lp-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+    .lp-photo span { font-size:38px; font-weight:800; opacity:.55; }
+    .lp-role { display:inline-block; font-size:10px; font-weight:800; letter-spacing:1.4px; text-transform:uppercase; margin-bottom:6px; }
+    .lp-text h3 { margin:0 0 10px; font-size:34px; line-height:1.05; letter-spacing:-.5px; overflow-wrap:anywhere; }
+    .lp-text p { margin:0 0 16px; font-size:12.5px; line-height:1.65; opacity:.85; }
+    .donate { border:1px solid var(--line); border-radius:16px; padding:18px; background:linear-gradient(135deg,#F7FCFF,#FAFFF1); margin:20px 0 6px; }
+    .donate-top { display:grid; grid-template-columns:150px 1fr; gap:18px; align-items:center; }
+    .qris { width:150px; aspect-ratio:1; border-radius:14px; background:#fff; border:1px solid #D4E4EF; display:grid; place-items:center; overflow:hidden; }
+    .qris img { width:100%; height:100%; object-fit:contain; }
+    .qris-empty { text-align:center; color:var(--muted); font-size:11px; line-height:1.5; padding:10px; }
+    .qris-empty svg { width:34px; height:34px; color:#8FB4CC; display:block; margin:0 auto 6px; }
+    .donate h3 { margin:0 0 6px; font-size:17px; color:var(--forest); }
+    .donate p { margin:0; font-size:12.5px; color:#4A6378; line-height:1.6; }
+    .prio { display:inline-flex; align-items:center; gap:6px; margin-top:10px; padding:5px 11px; border-radius:99px; background:var(--lime); color:#2F4A05; font-size:11px; font-weight:800; }
+    .donate .choice-grid { margin-top:16px; }
+    #proofField { display:none; }
+    #proofField.show { display:block; }
+    @media(max-width:520px) {
+      .font-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .lp-hero { grid-template-columns:1fr; text-align:center; gap:14px; }
+      .lp-photo { width:130px; margin:0 auto; }
+      .lp-text h3 { font-size:30px; }
+      .donate-top { grid-template-columns:1fr; text-align:center; }
+      .qris { margin:0 auto; width:180px; }
+    }
     .config-warning { background:#FFF4E5; border:1px solid #FFD9A0; color:#7A4A00; border-radius:12px; padding:12px 14px; font-size:12px; margin-top:16px; display:none; }
   </style>
 </head>
@@ -213,14 +266,6 @@
           <div class="hint">Contoh: Instagram, LinkedIn, Behance, GitHub, atau website lain. Maksimal 8 link.</div>
         </div>
 
-        <div class="field"><span class="field-label">Pilih paket *</span>
-          <div class="choice-grid">
-            <label class="choice"><input type="radio" name="packageName" value="Basic"><span><strong>Basic</strong><small><b>Rp200.000</b> · 1–3 halaman</small></span></label>
-            <label class="choice"><input type="radio" name="packageName" value="Standar" checked><span><strong>Standar</strong><small><b>Rp400.000</b> · 3–5 halaman</small></span></label>
-            <label class="choice"><input type="radio" name="packageName" value="Custom"><span><strong>Custom</strong><small><b>Mulai Rp1.000.000</b> · sesuai kebutuhan</small></span></label>
-          </div>
-          <div class="hint">Belum yakin? Pilih saja dulu, paket bisa disesuaikan saat kami menghubungimu.</div>
-        </div>
       </section>
 
       <!-- ===== Langkah 3 ===== -->
@@ -235,13 +280,20 @@
             <label class="choice"><input type="radio" name="designStyle" value="Rekomendasi Portoku"><span><strong>Rekomendasikan untuk saya</strong><small>Portoku menentukan arah visual.</small></span></label>
           </div>
         </div>
+        <div class="field"><span class="field-label">Jenis huruf (font)</span>
+          <div class="font-grid">
+            <label class="font-choice"><input type="radio" name="fontStyle" value="Sans Serif" checked><span class="fs ff-sans">Aa</span><span class="fw ff-sans">Halo, salam kenal</span><strong>Sans Serif</strong><small>Modern &amp; bersih</small></label>
+            <label class="font-choice"><input type="radio" name="fontStyle" value="Serif"><span class="fs ff-serif">Aa</span><span class="fw ff-serif">Halo, salam kenal</span><strong>Serif</strong><small>Klasik &amp; elegan</small></label>
+            <label class="font-choice"><input type="radio" name="fontStyle" value="Slab Serif"><span class="fs ff-slab">Aa</span><span class="fw ff-slab">Halo, salam kenal</span><strong>Slab Serif</strong><small>Tegas &amp; kokoh</small></label>
+            <label class="font-choice"><input type="radio" name="fontStyle" value="Script"><span class="fs ff-script">Aa</span><span class="fw ff-script">Halo, salam kenal</span><strong>Script</strong><small>Tulisan tangan</small></label>
+            <label class="font-choice"><input type="radio" name="fontStyle" value="Display / Decorative"><span class="fs ff-display">Aa</span><span class="fw ff-display">Halo, salam kenal</span><strong>Display</strong><small>Dekoratif &amp; mencolok</small></label>
+            <label class="font-choice"><input type="radio" name="fontStyle" value="Monospace"><span class="fs ff-mono">Aa</span><span class="fw ff-mono">Halo, salam kenal</span><strong>Monospace</strong><small>Teknis, gaya kode</small></label>
+          </div>
+          <div class="hint">Script dan Display dipakai untuk judul saja. Teks panjang tetap memakai huruf yang mudah dibaca.</div>
+        </div>
         <div class="field"><span class="field-label">Warna background</span><div class="palette" data-color-group="backgroundColor"></div><div class="custom-color"><input type="color" id="backgroundColor" value="#F8FCFF" aria-label="Pilih warna background"><code id="backgroundColorHex">#F8FCFF</code><span class="hint">Pilih warna khusus</span></div></div>
         <div class="field"><span class="field-label">Warna pendamping</span><div class="palette" data-color-group="secondaryColor"></div><div class="custom-color"><input type="color" id="secondaryColor" value="#1558D6" aria-label="Pilih warna pendamping"><code id="secondaryColorHex">#1558D6</code><span class="hint">Pilih warna khusus</span></div></div>
         <div class="field"><span class="field-label">Warna aksen</span><div class="palette" data-color-group="accentColor"></div><div class="custom-color"><input type="color" id="accentColor" value="#C6F36B" aria-label="Pilih warna aksen"><code id="accentColorHex">#C6F36B</code><span class="hint">Pilih warna khusus</span></div></div>
-        <div class="preview" id="themePreview">
-          <div class="preview-nav" id="previewNav"><span>▦ PORTFOLIO</span><span class="preview-btn" id="previewContact">Contact</span></div>
-          <div class="preview-body" id="previewBody"><h3 id="previewTitle">Your Name.</h3><p id="previewText">Creative professional &amp; specialist.</p><span class="preview-btn" id="previewButton">Explore My Work ↗</span></div>
-        </div>
         <div class="field"><label for="designNotes">Catatan tambahan untuk desain <span class="optional">Opsional</span></label><textarea id="designNotes" name="designNotes" maxlength="2000" placeholder="Contoh: banyak whitespace, animasi halus, tidak terlalu ramai..."></textarea></div>
         <div class="notice"><div>✦</div><div><strong>Belum punya ide desain?</strong>Tidak masalah. Lewati bagian ini atau pilih “Rekomendasikan untuk saya”. Portoku akan menyarankan tampilan berdasarkan profesi dan kebutuhanmu.</div></div>
       </section>
@@ -257,17 +309,45 @@
       <!-- ===== Langkah 5 ===== -->
       <section class="step" data-step="4">
         <div class="step-head"><h2>Periksa pesananmu</h2><p class="sub">Pastikan data sudah benar sebelum dikirim ke tim Portoku.</p></div>
+        <div class="donate">
+          <div class="donate-top">
+            <div class="qris" id="qrisBox"><img id="qrisImg" alt="QRIS donasi Portoku.pro" hidden><div class="qris-empty" id="qrisEmpty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3M21 14v.01M14 21h3M21 18v3M17.5 17.5h.01"/></svg>QRIS segera hadir</div></div>
+            <div>
+              <h3>Portoku.pro gratis untuk semua 💙</h3>
+              <p>Kalau kamu ingin mendukung Portoku.pro, scan QRIS ini dengan aplikasi bank atau e-wallet. Berapa pun nominalnya sangat berarti. Sebagai terima kasih, pesanan donatur masuk antrean prioritas.</p>
+              <span class="prio">★ Donatur = dikerjakan lebih dulu</span>
+            </div>
+          </div>
+          <div class="choice-grid">
+            <label class="choice"><input type="radio" name="donation" value="Gratis" checked><span><strong>Lanjut tanpa donasi</strong><small>Tetap gratis, dikerjakan sesuai antrean.</small></span></label>
+            <label class="choice"><input type="radio" name="donation" value="Donatur"><span><strong>Saya sudah berdonasi</strong><small>Unggah bukti transfer agar masuk antrean prioritas.</small></span></label>
+          </div>
+          <div class="field" id="proofField"><label for="donationProof">Bukti donasi <span class="optional">Disarankan</span></label><label class="upload-box" for="donationProof"><strong>Pilih tangkapan layar bukti transfer</strong><span>JPG, PNG, atau WebP · dihitung dalam batas 5 file</span><span id="proofList" class="file-list">Belum ada file dipilih</span><input id="donationProof" type="file" accept="image/jpeg,image/png,image/webp"></label></div>
+        </div>
         <div class="summary" id="summary"></div>
-        <label class="checkline"><input type="checkbox" id="consent"><span>Saya menyatakan data yang diberikan benar dan menyetujui penggunaannya untuk proses pembuatan portofolio oleh Portoku.pro. *</span></label>
+        <label class="checkline"><input type="checkbox" id="consent"><span>Saya menyatakan data yang diberikan benar dan menyetujui penggunaannya untuk proses pembuatan portofolio oleh Portoku.pro, termasuk diolah dengan bantuan AI. *</span></label>
         <div class="notice"><div>✉</div><div><strong>Setelah dikirim</strong>Data akan masuk ke sistem Portoku dan notifikasi pesanan baru dikirim ke tim. Kami akan mengecek ketersediaan subdomain dan menghubungimu melalui WhatsApp untuk tindak lanjut pesanan.</div></div>
       </section>
 
+      <div class="lp" id="livePreview" aria-label="Preview tampilan website">
+        <div class="lp-head"><b>Preview websitemu</b><small>Gambaran awal. Desain akhir disesuaikan dengan datamu.</small></div>
+        <div class="lp-frame">
+          <div class="lp-bar"><i></i><i></i><i></i><span id="lpUrl">namakamu.portoku.pro</span></div>
+          <div class="lp-site" id="lpSite">
+            <div class="lp-nav"><b id="lpBrand">nama.</b><span class="lp-pill" id="lpPill">Hubungi</span></div>
+            <div class="lp-hero">
+              <div class="lp-photo" id="lpPhoto"><span id="lpInitials">NK</span><img id="lpImg" alt="" hidden></div>
+              <div class="lp-text"><span class="lp-role" id="lpRole">Profesi</span><h3 id="lpName">Nama Kamu</h3><p id="lpBio">Deskripsi singkat tentang dirimu akan tampil di sini.</p><span class="lp-btn" id="lpBtn">Lihat Karya <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
       <div id="status" class="status" role="status" aria-live="polite"></div>
       <div id="configWarning" class="config-warning"></div>
       <div class="actions" id="actions">
         <button type="button" id="backBtn" class="btn btn-secondary" style="display:none">← Kembali</button>
         <button type="button" id="nextBtn" class="btn btn-primary">Lanjutkan →</button>
-        <button type="submit" id="submitBtn" class="btn btn-primary" style="display:none">Kirim Data Portofolio ↗</button>
+        <button type="submit" id="submitBtn" class="btn btn-primary" style="display:none">Kirim Data Portofolio</button>
       </div>
 
       <!-- ===== Layar sukses ===== -->

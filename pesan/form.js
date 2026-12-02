@@ -32,7 +32,9 @@ const PLATFORMS = ["Instagram", "LinkedIn", "Behance", "Dribbble", "GitHub", "Ti
 
 let currentStep = 0;
 let createdSubmissionId = null;
-let uploadedCount = 0;                 // untuk melanjutkan jika koneksi putus di tengah jalan
+let uploadedCount = 0;
+let revision = null;                   // {code, number, used, max} saat mode revisi
+let revisionCode = "";                 // kode revisi dari server setelah pesanan baru dibuat                 // untuk melanjutkan jika koneksi putus di tengah jalan
 const clientToken = (crypto.randomUUID ? crypto.randomUUID() : fallbackUuid());
 
 const palette = [
@@ -151,6 +153,8 @@ function setPreviewPhoto() {
 function addSocialRow(platform, url) {
   const list = el("socialList");
   if (list.children.length >= CONFIG.MAX_SOCIALS) return;
+  let customName = "";
+  if (platform && PLATFORMS.indexOf(platform) === -1) { customName = platform; platform = "Lainnya"; }
   const row = document.createElement("div");
   row.className = "social-row";
   row.innerHTML =
@@ -162,6 +166,7 @@ function addSocialRow(platform, url) {
     '<input class="s-custom" type="text" maxlength="40" placeholder="Nama media sosial / situs" aria-label="Nama media sosial lainnya" style="display:none">';
   if (url) row.querySelector(".s-url").value = url;
   const select = row.querySelector(".s-platform"), custom = row.querySelector(".s-custom");
+  if (platform === "Lainnya") { custom.style.display = "block"; custom.value = customName; }
   select.addEventListener("change", () => {
     custom.style.display = select.value === "Lainnya" ? "block" : "none";
     if (select.value === "Lainnya") custom.focus();
@@ -221,6 +226,7 @@ function validateStep() {
     if (!field.checkValidity()) { field.reportValidity(); return false; }
   }
   if (currentStep === 0) {
+    if (revision && !val("revisionNote")) { showStatus("Tuliskan dulu apa yang ingin direvisi.", "error"); el("revisionNote").focus(); return false; }
     const slug = val("slug").toLowerCase();
     if (!/^[a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?$/.test(slug)) {
       showStatus("Subdomain harus 1–40 karakter, menggunakan huruf, angka, atau tanda hubung; tanda hubung tidak boleh di awal/akhir.", "error");
@@ -263,6 +269,7 @@ function renderSummary() {
     ["Berkas pendukung", el("referenceFiles").files.length ? Array.from(el("referenceFiles").files).map(f => f.name).join(", ") : "Tidak ada"],
     ["Bukti donasi", el("donationProof").files[0] ? el("donationProof").files[0].name : "Tidak ada"]
   ];
+  if (revision) rows.unshift(["Revisi", "Ke-" + revision.number + " dari " + revision.max + "\n" + val("revisionNote")]);
   el("summary").innerHTML = rows.map(r =>
     '<div class="summary-row"><span>' + escapeHtml(r[0]) + "</span><strong>" + escapeHtml(r[1]) + "</strong></div>").join("");
 }
@@ -294,7 +301,8 @@ function getFormData() {
     accentColor: el("accentColor").value.toUpperCase(),
     // Sampai Apps Script punya kolom Font sendiri, jenis huruf ikut dicatat di Catatan Desain.
     designNotes: ("Font: " + (checkedRadio("fontStyle") || "Sans Serif") + (val("designNotes") ? "\n" + val("designNotes") : "")),
-    consent: el("consent").checked
+    consent: el("consent").checked,
+    revisionNote: revision ? val("revisionNote") : ""
   };
 }
 
@@ -399,9 +407,16 @@ async function submitAll(event) {
   setBusy(true);
   try {
     if (!createdSubmissionId) {
-      showStatus("Mengirim data dasar…", "info");
-      const draft = await api("create", { token: clientToken, data: getFormData() });
-      createdSubmissionId = draft.submissionId;
+      showStatus(revision ? "Mengirim data revisi…" : "Mengirim data dasar…", "info");
+      if (revision) {
+        const r = await api("revise", { code: revision.code, data: getFormData() });
+        createdSubmissionId = r.submissionId;
+        revision.number = r.revisionNumber || revision.number;
+      } else {
+        const draft = await api("create", { token: clientToken, data: getFormData() });
+        createdSubmissionId = draft.submissionId;
+        revisionCode = draft.revisionCode || "";
+      }
     }
 
     for (let i = uploadedCount; i < files.length; i++) {
@@ -419,7 +434,8 @@ async function submitAll(event) {
     }
 
     showStatus("Menyelesaikan pesanan…", "info");
-    await api("finalize", { submissionId: createdSubmissionId });
+    const fin = await api("finalize", { submissionId: createdSubmissionId });
+    if (fin && fin.revisionCode) revisionCode = fin.revisionCode;
     showSuccess();
   } catch (error) {
     showStatus("Pengiriman belum selesai: " + error.message +
@@ -434,7 +450,8 @@ function showSuccess() {
   el("progress").style.display = "none";
   clearStatus();
   const name = val("name"), slug = val("slug");
-  document.querySelector(".hero h1").textContent = "Pesananmu sudah kami terima.";
+  document.querySelector(".hero h1").textContent = revision ? "Revisimu sudah kami terima." : "Pesananmu sudah kami terima.";
+  el("revToggle").hidden = true;
   el("successTitle").textContent = "Terima kasih, " + name + "!";
   el("successText").textContent = "Data portofoliomu berhasil dikirim. Tim Portoku akan meninjau data dan ketersediaan subdomain " +
     slug + ".portoku.pro sebelum menghubungimu lewat WhatsApp." +
@@ -442,9 +459,85 @@ function showSuccess() {
   const msg = "Halo Portoku.pro, saya " + name + ". Saya baru mengisi form pesanan portofolio (subdomain: " + slug +
     ".portoku.pro" + (isDonor() ? ", sudah berdonasi" : "") + ").";
   el("successWa").href = "https://wa.me/" + CONFIG.WA_NUMBER + "?text=" + encodeURIComponent(msg);
+  if (revision) {
+    el("successText").textContent = "Permintaan revisi ke-" + revision.number + " untuk " + slug +
+      ".portoku.pro sudah kami terima. Kami kabari lewat email begitu perubahannya tampil." +
+      (revision.number >= revision.max ? " Ini revisi gratis terakhir; revisi berikutnya lewat admin." : "");
+    el("successWa").href = "https://wa.me/" + CONFIG.WA_NUMBER + "?text=" + encodeURIComponent(
+      "Halo Portoku.pro, saya " + name + ". Saya baru mengirim revisi ke-" + revision.number + " untuk " + slug + ".portoku.pro.");
+  }
+  const code = revision ? revision.code : revisionCode;
+  if (code) { el("codeText").textContent = code; el("codeBox").hidden = false; }
   el("success").classList.add("show");
   el("success").scrollIntoView({ behavior: "smooth", block: "center" });
 }
+
+/* ---------- revisi dengan kode ---------- */
+function setRadio(name, value) {
+  const r = Array.from(document.querySelectorAll('input[name="' + name + '"]')).find(x => x.value === value);
+  if (r) r.checked = true;
+}
+function fillForm(d) {
+  ["name", "email", "bio", "experience", "skills", "designNotes"].forEach(id => { el(id).value = d[id] || ""; });
+  el("slug").value = d.slug || "";
+  el("phone").value = d.phone || "";
+  if (d.profession) {
+    if (!Array.from(el("profession").options).some(o => o.value === d.profession)) el("profession").add(new Option(d.profession, d.profession));
+    el("profession").value = d.profession;
+  }
+  setRadio("designStyle", d.designStyle);
+  setRadio("fontStyle", d.fontStyle || "Sans Serif");
+  setRadio("donation", d.donation === "Ya" ? "Donatur" : "Gratis");
+  el("proofField").classList.toggle("show", d.donation === "Ya");
+  [["backgroundColor", d.backgroundColor], ["secondaryColor", d.secondaryColor], ["accentColor", d.accentColor]].forEach(([id, hex]) => {
+    if (/^#[0-9A-F]{6}$/i.test(hex || "")) { el(id).value = hex.toLowerCase(); updateColorUI(id); }
+  });
+  el("socialList").innerHTML = "";
+  (d.socials || []).forEach(s => addSocialRow(s.platform, s.url));
+  if (!el("socialList").children.length) addSocialRow("Instagram", "");
+  syncSocialButton();
+  updatePreview();
+}
+async function loadRevisionCode(raw) {
+  const code = String(raw || "").toUpperCase().replace(/\s+/g, "");
+  if (!/^PK-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(code)) { showStatus("Format kode belum benar. Contoh: PK-AB12-CD34", "error"); return; }
+  el("revLoad").disabled = true;
+  showStatus("Membuka data pesananmu…", "info");
+  try {
+    const r = await api("loadRevision", { code: code });
+    revision = { code: code, number: r.nextRevision, used: r.revisionsUsed, max: r.maxRevisions };
+    fillForm(r.data);
+    el("slug").readOnly = true;
+    el("revPanel").hidden = true;
+    el("revToggle").hidden = true;
+    el("revNoteField").hidden = false;
+    el("revBanner").hidden = false;
+    el("revBanner").innerHTML = "<div>↻</div><div><b>Mode revisi ke-" + revision.number + " dari " + revision.max + "</b>" +
+      "Data lamamu sudah terisi. Ubah yang perlu saja. Subdomain " + escapeHtml(r.data.slug) + ".portoku.pro tidak bisa diganti.</div>";
+    if (r.files && r.files.length) {
+      el("revFilesNote").hidden = false;
+      el("revFilesNote").innerHTML = "<div>▤</div><div><strong>Berkas lama tetap tersimpan</strong>" +
+        r.files.map(escapeHtml).join("<br>") + "<br>Unggah hanya foto atau berkas yang baru.</div>";
+    }
+    document.querySelector(".hero h1").textContent = "Revisi websitemu.";
+    el("submitBtn").textContent = "Kirim Revisi";
+    currentStep = 0;
+    updateProgress();
+    showStatus("Data ditemukan. Tulis dulu apa yang ingin direvisi di kolom paling atas.", "success");
+  } catch (e) {
+    showStatus(e.message, "error");
+  } finally {
+    el("revLoad").disabled = false;
+  }
+}
+el("revToggle").addEventListener("click", () => { el("revPanel").hidden = !el("revPanel").hidden; if (!el("revPanel").hidden) el("revCode").focus(); });
+el("revLoad").addEventListener("click", () => loadRevisionCode(el("revCode").value));
+el("revCode").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); loadRevisionCode(el("revCode").value); } });
+el("codeCopy").addEventListener("click", () => {
+  const t = el("codeText").textContent;
+  const done = () => { el("codeCopy").textContent = "Tersalin!"; };
+  if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, () => {});
+});
 
 /* ---------- init ---------- */
 el("nextBtn").addEventListener("click", () => { if (validateStep() && currentStep < 4) { currentStep++; updateProgress(); } });
@@ -480,6 +573,14 @@ el("donationProof").addEventListener("change", () => { renderFileList("donationP
 buildPalettes();
 addSocialRow("Instagram", "");
 updateProgress();
+// portoku.pro/pesan/?revisi=PK-XXXX-XXXX membuka mode revisi langsung; ?revisi saja membuka kolom kode
+(function revisionFromUrl() {
+  const q = new URLSearchParams(location.search);
+  if (!q.has("revisi")) return;
+  el("revPanel").hidden = false;
+  const code = q.get("revisi");
+  if (code) { el("revCode").value = code; loadRevisionCode(code); } else el("revCode").focus();
+})();
 if (!apiConfigured()) {
   const w = el("configWarning");
   w.style.display = "block";

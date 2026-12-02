@@ -10,16 +10,19 @@ const CONFIG = {
 
   // Contoh web profil di carousel (ganti/tambah sesukamu)
   SLIDES: [
-    { name: "Oliver Scott - Product Designer", img: "assets/contoh-oliver.jpg" },
-    { name: "Migital - Digital Marketing",     img: "assets/contoh-migital.jpg" },
-    { name: "Melissa Gaglione - Sales Coach",  img: "assets/contoh-melissa.jpg" }
+    { name: "Yazka Hilal Al Fath · yazka.portoku.pro",      img: "assets/contoh-yazka.jpg" },
+    { name: "Sudutcerita · sudutcerita.portoku.pro",        img: "assets/contoh-sudutcerita.jpg" },
+    { name: "Contoh desain · Product Designer",             img: "assets/contoh-oliver.jpg" }
   ],
+
+  // Gambar QRIS donasi (upload ke assets/qris.png)
+  QRIS_IMAGE: "assets/qris.png",
 
   // Teks berjalan (ticker)
   BENEFITS: [
     "Portoku.pro", "Modern", "Profesional", "Portofolio",
     "Responsif di Semua Perangkat", "Siap Dilirik Recruiter",
-    "Mudah Dikelola", "Harga Terjangkau"
+    "Revisi hingga 3x", "Gratis untuk Semua"
   ]
 };
 
@@ -127,6 +130,15 @@ document.getElementById("chatWa").href = waLink();
   restart();
 })();
 
+/* ---------- QRIS donasi ---------- */
+(function qris() {
+  const img = document.getElementById("qrisLanding");
+  if (!img) return;
+  img.onload = () => { img.hidden = false; document.getElementById("qrisLandingEmpty").hidden = true; };
+  img.onerror = () => { img.hidden = true; };
+  img.src = CONFIG.QRIS_IMAGE;
+})();
+
 /* ---------- reveal saat scroll ---------- */
 (function reveal() {
   const els = document.querySelectorAll(".reveal");
@@ -198,12 +210,12 @@ document.getElementById("chatWa").href = waLink();
 
   const answers = {
     harga: {
-      q: "Berapa harganya?",
-      a: "Ada 3 paket: <b>Basic Rp200.000</b>, <b>Standar Rp400.000</b> (paling populer), dan <b>Custom mulai Rp1.000.000</b>. Detail lengkapnya ada di bagian Paket di atas."
+      q: "Beneran gratis?",
+      a: "Beneran! Portoku <b>gratis untuk semua</b>. Kalau mau mendukung, kamu bisa berdonasi lewat QRIS, dan pesanan donatur masuk <b>antrean prioritas</b>."
     },
     cara: {
       q: "Gimana cara pesan?",
-      a: "Gampang! Klik tombol <b>Let's Build</b>, isi formulir singkatnya, lalu tim kami menghubungimu lewat WhatsApp."
+      a: "Gampang! Klik tombol <b>Let's Build</b>, isi formulirnya (ada preview langsung), lalu link website dan kode revisi dikirim ke emailmu."
     },
     contoh: {
       q: "Lihat contoh",

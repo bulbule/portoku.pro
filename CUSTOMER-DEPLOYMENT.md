@@ -37,6 +37,7 @@ Do not change nameservers until the current DNS zone has been copied and checked
 ## Current customer slugs
 - `yazka`
 - `sudutcerita`
+- `rakatest123`
 
 ## Important
 The customer pages and their media must be committed under their matching customer folders. The Worker configuration alone does not upload ZIP assets or create Cloudflare DNS records.

@@ -6,7 +6,8 @@ const ROOT_HOSTS = new Set(["portoku.pro", "www.portoku.pro"]);
 
 const CUSTOMERS = {
   yazka: "customers/yazka",
-  sudutcerita: "customers/sudutcerita"
+  sudutcerita: "customers/sudutcerita",
+  rakatest123: "customers/rakatest123"
 };
 
 const MIME = {

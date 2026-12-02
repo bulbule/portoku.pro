@@ -48,7 +48,7 @@ const LAYOUTS = { "Split Klasik": "split", "Panggung Tengah": "center", "Editori
 const SANS = "'Plus Jakarta Sans',system-ui,sans-serif";
 const FONT_STACKS = {
   "Sans Serif": { h: SANS, b: SANS },
-  "Serif": { h: "'Lora',Georgia,serif", b: "'Lora',Georgia,serif" },
+  "Serif": { h: "'Instrument Serif',Georgia,serif", b: SANS },
   "Slab Serif": { h: "'Roboto Slab',Rockwell,serif", b: SANS },
   "Script": { h: "'Dancing Script',cursive", b: SANS },
   "Display / Decorative": { h: "'Abril Fatface',serif", b: SANS },
@@ -176,7 +176,7 @@ function contrast(a, b) {
   const l1 = luminance(a), l2 = luminance(b);
   return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
 }
-const FONT_CLASS = { "Script": "f-script", "Display / Decorative": "f-display", "Monospace": "f-mono" };
+const FONT_CLASS = { "Serif": "f-serif", "Script": "f-script", "Display / Decorative": "f-display", "Monospace": "f-mono" };
 function updatePreview() {
   const bg = el("backgroundColor").value, secondary = el("secondaryColor").value, accent = el("accentColor").value;
   const fontName = checkedRadio("fontStyle") || "Sans Serif";
@@ -269,7 +269,17 @@ async function makeCutout(file) {
   result.confidenceMasks.forEach(m => m.close && m.close());
   if (kept < w * h * 0.03) throw new Error("Tidak ada orang yang terdeteksi di foto ini.");
   ctx.putImageData(data, 0, 0);
-  const blob = await new Promise(res => canvas.toBlob(res, "image/png"));
+  // Potong area kosong di sekitar orang (bawah tetap rapat) supaya orangnya tampil lebih besar.
+  let x0 = w, y0 = h, x1 = 0, y1 = 0;
+  for (let y = 0; y < h; y += 2) for (let x = 0; x < w; x += 2) {
+    if (data.data[(y * w + x) * 4 + 3] > 128) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  }
+  const padX = Math.round((x1 - x0) * 0.06), padT = Math.round((y1 - y0) * 0.04);
+  x0 = Math.max(0, x0 - padX); x1 = Math.min(w - 1, x1 + padX); y0 = Math.max(0, y0 - padT); y1 = Math.min(h - 1, y1 + 2);
+  const out = document.createElement("canvas");
+  out.width = x1 - x0 + 1; out.height = y1 - y0 + 1;
+  out.getContext("2d").drawImage(canvas, x0, y0, out.width, out.height, 0, 0, out.width, out.height);
+  const blob = await new Promise(res => out.toBlob(res, "image/png"));
   return new File([blob], file.name.replace(/\.[^.]+$/, "") + "-tanpa-bg.png", { type: "image/png" });
 }
 async function updateCutout() {
@@ -285,7 +295,8 @@ async function updateCutout() {
     if (el("profilePhoto").files[0] !== file || !el("removeBg").checked) return;   // pilihan berubah saat proses
     cutoutFile = out;
     cutoutUrl = URL.createObjectURL(out);
-    box.className = "hint ok"; box.textContent = "Background berhasil dihapus. Lihat hasilnya di preview di bawah.";
+    box.className = "hint ok"; box.textContent = "Background berhasil dihapus. Lihat hasilnya di preview.";
+    showPreviewToast("Background berhasil dihapus ✨", previewHint(), cutoutUrl);
   } catch (e) {
     el("removeBg").checked = false;
     box.className = "hint err";
@@ -626,6 +637,7 @@ function showSuccess() {
   if (code) { el("codeText").textContent = code; el("codeBox").hidden = false; }
   el("success").classList.add("show");
   el("previewFab").hidden = true;
+  el("pvToast").hidden = true;
   el("previewSide").classList.remove("open");
   confetti();
   el("success").scrollIntoView({ behavior: "smooth", block: "center" });
@@ -700,6 +712,29 @@ el("codeCopy").addEventListener("click", () => {
   if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, () => {});
 });
 
+/* ---------- arahan lihat preview setelah upload foto ---------- */
+let toastTimer = null;
+function showPreviewToast(title, text, imgUrl) {
+  const t = el("pvToast");
+  el("pvToastTitle").textContent = title;
+  el("pvToastText").textContent = text;
+  if (imgUrl) { el("pvToastImg").src = imgUrl; el("pvToastImg").hidden = false; } else el("pvToastImg").hidden = true;
+  t.hidden = false;
+  t.style.animation = "none"; void t.offsetWidth; t.style.animation = "";
+  const desktop = window.matchMedia("(min-width:1000px)").matches;
+  if (desktop) { const s = document.querySelector(".side-inner"); s.classList.add("flash"); setTimeout(() => s.classList.remove("flash"), 2400); }
+  else { el("previewFab").classList.remove("nudge"); void el("previewFab").offsetWidth; el("previewFab").classList.add("nudge"); }
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.hidden = true; }, 6000);
+}
+el("pvToast").addEventListener("click", () => {
+  el("pvToast").hidden = true;
+  if (!window.matchMedia("(min-width:1000px)").matches) { updatePreview(); setPreviewOpen(true); }
+});
+function previewHint() {
+  return window.matchMedia("(min-width:1000px)").matches ? "Lihat hasilnya di preview sebelah kanan 👉" : "Ketuk di sini atau \"Lihat preview\" untuk melihat hasilnya 👀";
+}
+
 /* ---------- gaya cepat ---------- */
 function applyQuickStyle(name) {
   const q = QUICK_STYLES[name];
@@ -758,7 +793,11 @@ el("referenceFiles").addEventListener("change", () => { renderFileList("referenc
 ["name", "slug", "profession", "bio"].forEach(id => el(id).addEventListener("input", updatePreview));
 el("profession").addEventListener("change", updatePreview);
 document.querySelectorAll('input[name="fontStyle"]').forEach(r => r.addEventListener("change", updatePreview));
-el("profilePhoto").addEventListener("change", () => { setPreviewPhoto(); if (el("removeBg").checked) updateCutout(); });
+el("profilePhoto").addEventListener("change", () => {
+  setPreviewPhoto();
+  if (el("removeBg").checked) updateCutout();
+  else if (photoUrl) showPreviewToast("Fotomu sudah masuk preview!", previewHint(), photoUrl);
+});
 el("removeBg").addEventListener("change", updateCutout);
 el("glassEffect").addEventListener("change", updatePreview);
 el("skills").addEventListener("input", updatePreview);

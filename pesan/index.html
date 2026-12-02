@@ -11,7 +11,7 @@
    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Lora:wght@500;700&family=Roboto+Slab:wght@600;700&family=Dancing+Script:wght@700&family=Abril+Fatface&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Roboto+Slab:wght@600;700&family=Dancing+Script:wght@700&family=Abril+Fatface&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --forest:#1558D6; --forest-2:#087F9C; --lime:#C6F36B; --paper:#F5FBFF;
@@ -259,6 +259,8 @@
     .lp-chips { display:none; flex-wrap:wrap; gap:5px; }
     .lp-chips span { font-size:8.5px; font-weight:700; padding:4px 8px; border-radius:99px; border:1px solid currentColor; opacity:.8; white-space:nowrap; }
     .f-script .lp-text h3 { font-size:24px; line-height:1.05; }
+    .f-serif .lp-text h3 { font-size:25px; font-weight:400; letter-spacing:0; line-height:1.05; }
+    .f-serif .lp-nav b { font-weight:400; font-size:15px; }
     .f-display .lp-text h3 { font-size:19px; letter-spacing:0; }
     .f-mono .lp-text h3 { font-size:17px; letter-spacing:-.5px; }
     /* Split Klasik: foto lebar dengan bentuk aksen di belakang, teks rata kiri */
@@ -271,7 +273,8 @@
     .lay-center .lp-hero { align-items:center; text-align:center; }
     .lay-center .lp-text { order:-1; }
     .lay-center .lp-text p { display:none; }
-    .lay-center .lp-photo { width:62%; aspect-ratio:1/1.18; border-radius:999px 999px 18px 18px; }
+    .lay-center .lp-photo { width:70%; aspect-ratio:1/1.2; border-radius:999px 999px 20px 20px; }
+    .lay-center .lp-photo img { object-position:center 20%; }
     .lay-center .lp-chips { display:flex; justify-content:center; }
     /* Editorial: foto penuh sampai tepi, label + nama di bagian bawah foto, deskripsi di bawah foto */
     .lay-editorial { padding:0 !important; }
@@ -297,9 +300,10 @@
     .cutout .lp-photo { background:transparent !important; }
     .cutout .lp-photo img { object-fit:contain; object-position:center bottom; }
     .cutout.lay-split .lp-photo::before { inset:16% 4% 0 4%; }
-    .cutout.lay-center .lp-photo { overflow:visible; }
-    .cutout.lay-center .lp-photo::before { content:""; position:absolute; inset:14% 6% 0; border-radius:999px 999px 18px 18px; background:var(--acc); z-index:-1; }
-    .cutout.lay-center .lp-photo img { z-index:1; }
+    /* Panggung Tengah + hapus background: orang "keluar" dari bentuk lengkung */
+    .cutout.lay-center .lp-photo { overflow:visible; border-radius:0; margin-top:26px; }
+    .cutout.lay-center .lp-photo::before { content:""; position:absolute; inset:18% 0 0; border-radius:999px 999px 20px 20px; background:var(--acc); z-index:-1; }
+    .cutout.lay-center .lp-photo img { z-index:1; inset:auto -6% 0; width:112%; height:122%; object-fit:contain; object-position:center bottom; border-radius:0 0 20px 20px; }
     .cutout.lay-editorial .lp-photo { background:var(--bgc) !important; }
     .cutout.lay-editorial .lp-back { display:block !important; position:absolute; inset:-12px; width:calc(100% + 24px); height:calc(100% + 24px); object-fit:cover; object-position:center 22%; mix-blend-mode:luminosity; opacity:.5; filter:blur(5px); z-index:0; }
     .cutout.lay-editorial .lp-photo img#lpImg { z-index:1; height:94%; top:auto; bottom:0; }
@@ -323,7 +327,7 @@
     .font-choice small { display:block; font-size:10.5px; color:var(--muted); margin-top:2px; }
     .font-choice:has(input:checked) { border-color:#2389E8; background:linear-gradient(135deg,#F0FAFF,#F7FFE7); box-shadow:inset 0 0 0 1px #2389E8,0 5px 18px rgba(35,137,232,.08); }
     .font-choice:has(input:focus-visible) { outline:2px solid #2389E8; outline-offset:2px; }
-    .ff-serif { font-family:"Lora",Georgia,serif; } .ff-sans { font-family:"Plus Jakarta Sans",system-ui,sans-serif; }
+    .ff-serif { font-family:"Instrument Serif",Georgia,serif; font-weight:400; } .ff-sans { font-family:"Plus Jakarta Sans",system-ui,sans-serif; }
     .ff-slab { font-family:"Roboto Slab",Rockwell,serif; } .ff-script { font-family:"Dancing Script",cursive; }
     .ff-display { font-family:"Abril Fatface",serif; } .ff-mono { font-family:"JetBrains Mono",ui-monospace,monospace; }
     .donate { border:1px solid var(--line); border-radius:16px; padding:18px; background:linear-gradient(135deg,#F7FCFF,#FAFFF1); margin:20px 0 6px; }
@@ -362,6 +366,15 @@
     .code-box p { font-size:12px !important; margin:10px auto 0 !important; }
     .qs-dots { display:inline-flex; gap:3px; margin-left:6px; vertical-align:middle; }
     .qs-dots i { width:11px; height:11px; border-radius:50%; border:1px solid rgba(0,0,0,.12); }
+    .pv-toast { position:fixed; right:16px; bottom:76px; z-index:75; max-width:min(300px,calc(100vw - 32px)); display:flex; gap:10px; align-items:center; padding:12px 14px; border-radius:16px; background:#fff; color:var(--ink); font-size:13px; line-height:1.4; box-shadow:0 14px 34px rgba(18,36,58,.22); border:1px solid #D7ECF6; cursor:pointer; animation:toastIn .35s cubic-bezier(.2,.8,.2,1); }
+    .pv-toast img { width:42px; height:42px; border-radius:10px; object-fit:cover; flex:none; background:#EEF4F8; }
+    .pv-toast b { display:block; font-size:13px; }
+    .pv-toast::after { content:""; position:absolute; right:34px; bottom:-7px; width:12px; height:12px; background:#fff; border-right:1px solid #D7ECF6; border-bottom:1px solid #D7ECF6; transform:rotate(45deg); }
+    @keyframes toastIn { from { opacity:0; transform:translateY(10px); } }
+    .pv-fab.nudge { animation:nudge .9s ease 2; }
+    @keyframes nudge { 0%,100% { transform:translateY(0); } 30% { transform:translateY(-8px); } 60% { transform:translateY(0); } 80% { transform:translateY(-3px); } }
+    .side-inner.flash { box-shadow:0 0 0 3px #C6F36B,0 12px 38px rgba(31,111,170,.07) !important; transition:box-shadow .3s; }
+    @media(min-width:1000px) { .pv-toast { bottom:auto; top:20px; right:20px; } .pv-toast::after { display:none; } }
     .config-warning { background:#FFF4E5; border:1px solid #FFD9A0; color:#7A4A00; border-radius:12px; padding:12px 14px; font-size:12px; margin-top:16px; display:none; }
   </style>
 </head>
@@ -445,12 +458,12 @@
       <!-- ===== Langkah 3 ===== -->
       <section class="step" data-step="2">
         <div class="step-head"><h2>Preferensi visual</h2><p class="sub">Pilih gaya dan warna yang kamu sukai. Seluruh bagian ini opsional, Portoku bisa membantu menentukan konsepnya.</p></div>
-        <div class="field"><span class="field-label">Gaya cepat</span><div class="hint" style="margin:-4px 0 10px">Sekali klik langsung mengatur tata letak, huruf, dan warna. Masing-masing tetap bisa kamu ubah di bawah.</div>
+        <div class="field"><span class="field-label">Gaya cepat</span><div class="hint" style="margin:-4px 0 10px">Sekali klik langsung mengatur tata letak, huruf, dan warna yang serasi. Masing-masing tetap bisa kamu ubah di bawah.</div>
           <div class="choice-grid">
-            <label class="choice"><input type="radio" name="designStyle" value="Minimalis profesional" checked><span><strong>Minimalis profesional <span class="qs-dots"><i style="background:#F8FCFF"></i><i style="background:#1558D6"></i><i style="background:#C6F36B"></i></span></strong><small>Bersih & fokus konten · Split Klasik, Sans Serif</small></span></label>
-            <label class="choice"><input type="radio" name="designStyle" value="Modern kreatif"><span><strong>Modern kreatif <span class="qs-dots"><i style="background:#0F172A"></i><i style="background:#38BDF8"></i><i style="background:#F472B6"></i></span></strong><small>Dinamis untuk kreator · Bento Grid, Display</small></span></label>
-            <label class="choice"><input type="radio" name="designStyle" value="Elegan premium"><span><strong>Elegan premium <span class="qs-dots"><i style="background:#FAF7F2"></i><i style="background:#7C4A2D"></i><i style="background:#D6C2A1"></i></span></strong><small>Hangat & berkelas · Panggung Tengah, Serif</small></span></label>
-            <label class="choice"><input type="radio" name="designStyle" value="Dark modern"><span><strong>Dark modern <span class="qs-dots"><i style="background:#111827"></i><i style="background:#F8FAFC"></i><i style="background:#22D3EE"></i></span></strong><small>Gelap & tegas · Editorial Foto Penuh, Sans Serif</small></span></label>
+            <label class="choice"><input type="radio" name="designStyle" value="Minimalis profesional" checked><span><strong>Minimalis profesional</strong><small>Bersih & fokus konten · Split Klasik, Sans Serif</small></span></label>
+            <label class="choice"><input type="radio" name="designStyle" value="Modern kreatif"><span><strong>Modern kreatif</strong><small>Dinamis untuk kreator · Bento Grid, Display</small></span></label>
+            <label class="choice"><input type="radio" name="designStyle" value="Elegan premium"><span><strong>Elegan premium</strong><small>Hangat & berkelas · Panggung Tengah, Serif</small></span></label>
+            <label class="choice"><input type="radio" name="designStyle" value="Dark modern"><span><strong>Dark modern</strong><small>Gelap & tegas · Editorial Foto Penuh, Sans Serif</small></span></label>
             <label class="choice"><input type="radio" name="designStyle" value="Rekomendasi Portoku"><span><strong>Rekomendasikan untuk saya</strong><small>Tim Portoku yang menentukan arah visualnya.</small></span></label>
           </div>
         </div>
@@ -466,7 +479,7 @@
         <div class="field"><span class="field-label">Jenis huruf (font)</span>
           <div class="font-grid">
             <label class="font-choice"><input type="radio" name="fontStyle" value="Sans Serif" checked><span class="fs ff-sans">Aa</span><span class="fw ff-sans">Halo, salam kenal</span><strong>Sans Serif</strong><small>Modern &amp; bersih</small></label>
-            <label class="font-choice"><input type="radio" name="fontStyle" value="Serif"><span class="fs ff-serif">Aa</span><span class="fw ff-serif">Halo, salam kenal</span><strong>Serif</strong><small>Klasik &amp; elegan</small></label>
+            <label class="font-choice"><input type="radio" name="fontStyle" value="Serif"><span class="fs ff-serif">Aa</span><span class="fw ff-serif">Halo, salam kenal</span><strong>Serif</strong><small>Elegan &amp; modern</small></label>
             <label class="font-choice"><input type="radio" name="fontStyle" value="Slab Serif"><span class="fs ff-slab">Aa</span><span class="fw ff-slab">Halo, salam kenal</span><strong>Slab Serif</strong><small>Tegas &amp; kokoh</small></label>
             <label class="font-choice"><input type="radio" name="fontStyle" value="Script"><span class="fs ff-script">Aa</span><span class="fw ff-script">Halo, salam kenal</span><strong>Script</strong><small>Tulisan tangan</small></label>
             <label class="font-choice"><input type="radio" name="fontStyle" value="Display / Decorative"><span class="fs ff-display">Aa</span><span class="fw ff-display">Halo, salam kenal</span><strong>Display</strong><small>Dekoratif &amp; mencolok</small></label>
@@ -564,9 +577,10 @@
     </aside>
     </div>
     <button type="button" class="pv-fab" id="previewFab"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Lihat preview</button>
+    <div class="pv-toast" id="pvToast" role="status" hidden><img id="pvToastImg" alt=""><span><b id="pvToastTitle">Fotomu sudah masuk preview!</b><span id="pvToastText">Ketuk "Lihat preview" untuk melihat hasilnya 👀</span></span></div>
     <div class="footer">PORTOKU.PRO · YOUR STORY, PROFESSIONALLY PRESENTED</div>
   </main>
 
-  <script src="form.js?v=20261203g"></script>
+  <script src="form.js?v=20261203h"></script>
 </body>
 </html>

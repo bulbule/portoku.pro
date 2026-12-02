@@ -148,6 +148,8 @@ footer{padding:30px 0 40px;color:var(--muted);font-size:13px}
 .foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .foot a{display:inline-flex;align-items:center;gap:6px}.foot a:hover{color:var(--blue)}
 
+.hero [data-intro]{animation:up .9s both cubic-bezier(.2,.8,.2,1)}.hero-photo[data-intro]{animation-delay:.08s}.hero-main[data-intro]{animation-delay:.16s}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
 /* reveal */
 .js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
 .js .rv.in{opacity:1;transform:none}
@@ -213,9 +215,9 @@ footer{padding:30px 0 40px;color:var(--muted);font-size:13px}
 
 <main id="top">
   <div class="wrap hero">
-    <div class="hero-top rv"><span class="badge"><b>Personal Portfolio</b>2026</span></div>
+    <div class="hero-top" data-intro><span class="badge"><b>Personal Portfolio</b>2026</span></div>
 
-    <div class="hero-photo rv">
+    <div class="hero-photo" data-intro>
       <div class="photo">
         <div class="sticker" aria-hidden="true">
           <svg viewBox="0 0 100 100"><defs><path id="circ" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs><text><textPath href="#circ" textLength="236" lengthAdjust="spacing">open to collaborate • open to learn •</textPath></text></svg>
@@ -228,7 +230,7 @@ footer{padding:30px 0 40px;color:var(--muted);font-size:13px}
       </div>
     </div>
 
-    <div class="hero-main rv">
+    <div class="hero-main" data-intro>
       <h1>Yazka Hilal<br><span class="accent">Al Fath.</span></h1>
       <div class="roles">
         <span><svg class="i"><use href="#pen"/></svg>Social Media Designer</span>

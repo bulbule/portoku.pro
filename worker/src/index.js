@@ -68,7 +68,7 @@ export default {
 
     const filePath = [base, pathname].filter(Boolean).join("/");
     const cache = caches.default;
-    const cacheKey = new Request("https://portoku-edge-cache.invalid/" + host + "/" + pathname, request);
+    const cacheKey = new Request("https://portoku-edge-cache.invalid/" + host + "/" + pathname, { method: "GET" });
     let response = await cache.match(cacheKey);
 
     if (!response) {
@@ -88,7 +88,7 @@ export default {
       await cache.put(cacheKey, response.clone());
     }
 
-    if (request.method === "HEAD") return new Response(null, response);
+    if (request.method === "HEAD") return new Response(null, { status: response.status, headers: response.headers });
     return response;
   }
 };

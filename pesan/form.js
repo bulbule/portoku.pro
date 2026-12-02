@@ -48,7 +48,7 @@ const LAYOUTS = { "Split Klasik": "split", "Panggung Tengah": "center", "Editori
 const SANS = "'Plus Jakarta Sans',system-ui,sans-serif";
 const FONT_STACKS = {
   "Sans Serif": { h: SANS, b: SANS },
-  "Serif": { h: "'Instrument Serif',Georgia,serif", b: SANS },
+  "Serif": { h: "'Fraunces',Georgia,serif", b: SANS },
   "Slab Serif": { h: "'Roboto Slab',Rockwell,serif", b: SANS },
   "Script": { h: "'Dancing Script',cursive", b: SANS },
   "Display / Decorative": { h: "'Abril Fatface',serif", b: SANS },

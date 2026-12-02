@@ -1,6 +1,7 @@
 const OWNER = "bulbule";
 const REPO = "portoku.pro";
 const BRANCH = "main";
+const CACHE_VERSION = "20261202-2";
 const ROOT_HOSTS = new Set(["portoku.pro", "www.portoku.pro"]);
 
 const CUSTOMERS = {
@@ -68,7 +69,7 @@ export default {
 
     const filePath = [base, pathname].filter(Boolean).join("/");
     const cache = caches.default;
-    const cacheKey = new Request("https://portoku-edge-cache.invalid/" + host + "/" + pathname, { method: "GET" });
+    const cacheKey = new Request("https://portoku-edge-cache.invalid/" + CACHE_VERSION + "/" + host + "/" + pathname, { method: "GET" });
     let response = await cache.match(cacheKey);
 
     if (!response) {

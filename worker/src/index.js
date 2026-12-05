@@ -1,13 +1,14 @@
 const OWNER = "bulbule";
 const REPO = "portoku.pro";
 const BRANCH = "main";
-const CACHE_VERSION = "20261202-6";
+const CACHE_VERSION = "20261206-1";
 const ROOT_HOSTS = new Set(["portoku.pro", "www.portoku.pro"]);
 
 const CUSTOMERS = {
   yazka: "customers/yazka",
   sudutcerita: "customers/sudutcerita",
-  rakatest123: "customers/rakatest123"
+  rakatest123: "customers/rakatest123",
+  faishal: "customers/faishal"
 };
 
 const MIME = {

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#002347">
-<meta name="description" content="Portofolio Muhammad Faishal Majid — Web Developer, mahasiswa Informatika Universitas Gunadarma yang tertarik pada Full Stack Web Development.">
+<meta name="description" content="Portofolio Muhammad Faishal Majid — Web Developer, fresh graduate Universitas Gunadarma yang tertarik pada Full Stack Web Development.">
 <meta property="og:title" content="Muhammad Faishal Majid — Web Developer">
-<meta property="og:description" content="Mahasiswa Informatika Universitas Gunadarma dengan ketertarikan pada Full Stack Web Development.">
+<meta property="og:description" content="Fresh graduate Universitas Gunadarma dengan ketertarikan pada Full Stack Web Development.">
 <meta property="og:image" content="assets/muhammad-faishal-majid-profil.webp">
 <title>Muhammad Faishal Majid — Web Developer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -70,6 +70,7 @@ h1,h2,h3,.brand{font-family:"Space Grotesk","Plus Jakarta Sans",sans-serif}
 .tag-fg b{background:var(--light);color:var(--bg)}
 
 /* running text keahlian */
+.mq-wrap{overflow:hidden;padding:14px 0}
 .marquee{background:var(--orange);color:#fff;overflow:hidden;padding:16px 0;transform:rotate(-1.2deg);margin:8px -10px 0;box-shadow:0 10px 30px #00000040}
 .mq-track{display:flex;width:max-content;animation:mq 38s linear infinite}
 .marquee:hover .mq-track{animation-play-state:paused}
@@ -89,6 +90,17 @@ section.block{padding:72px 0}
 /* tentang */
 .about{display:grid;gap:16px;font-size:16.5px;color:var(--muted);max-width:780px}
 .about p:first-child{color:var(--light)}
+
+
+/* proyek */
+.project{margin:0;display:grid;gap:26px;align-items:center;padding:26px;border-radius:28px;background:var(--bg2);border:1px solid var(--line);position:relative;overflow:hidden;isolation:isolate}
+.project:before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,#f9731640,transparent 70%);left:-80px;top:-60px;z-index:-1}
+.device{width:min(100%,260px);margin-inline:auto;padding:10px;border-radius:34px;background:#0b1220;border:1px solid #ffffff22;box-shadow:0 30px 60px #00000066}
+.device img{width:100%;height:auto;border-radius:25px}
+.project .yr{font-size:12.5px;font-weight:700;color:var(--orange);letter-spacing:1px;text-transform:uppercase}
+.project h3{margin-top:6px;font-size:clamp(24px,4vw,32px);font-weight:700;letter-spacing:-.02em}
+.project p{margin-top:10px;color:var(--muted);max-width:440px}
+@media (min-width:760px){.project{grid-template-columns:auto 1fr;gap:48px;padding:40px 48px}.device{width:240px}}
 
 /* keahlian */
 .skills{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
@@ -171,7 +183,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:13px}
   <div class="wrap nav-in">
     <a class="brand" href="#top">faishal<span class="dot">.</span></a>
     <nav class="links" aria-label="Navigasi">
-      <a href="#tentang">Tentang</a><a href="#keahlian">Keahlian</a><a href="#perjalanan">Perjalanan</a><a href="#kontak">Kontak</a>
+      <a href="#tentang">Tentang</a><a href="#proyek">Proyek</a><a href="#keahlian">Keahlian</a><a href="#perjalanan">Perjalanan</a><a href="#kontak">Kontak</a>
     </nav>
     <a class="btn btn-or btn-sm" href="#kontak">Hubungi</a>
   </div>
@@ -188,7 +200,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:13px}
     </div>
     <div class="text">
       <h1>Muhammad<br>Faishal <span>Majid</span></h1>
-      <p class="bio">Halo! Saya mahasiswa Informatika Universitas Gunadarma yang memiliki ketertarikan dalam bidang Web Development, khususnya Full Stack Web Development. Saya bersemangat mempelajari dan mengembangkan teknologi untuk membangun aplikasi web, mulai dari sisi Front-End hingga Back-End.</p>
+      <p class="bio">Saya fresh graduate Universitas Gunadarma dengan ketertarikan besar di bidang Web Development, khususnya Full Stack Web Development. Saya memahami pengembangan aplikasi web dari sisi Front-End maupun Back-End, dan terus mengasah kemampuan menggunakan berbagai teknologi, framework, dan tools.</p>
       <div class="actions">
         <a class="btn btn-or" href="https://wa.me/6281292553256" target="_blank" rel="noopener"><svg class="i"><use href="#chat"/></svg>Chat WhatsApp</a>
         <a class="btn btn-line" href="#tentang">Kenalan lebih jauh<svg class="i"><use href="#down"/></svg></a>
@@ -197,18 +209,32 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:13px}
   </div>
 </section>
 
-<div class="marquee" aria-label="Keahlian: Python, Go, MySQL Database, JavaScript">
+<div class="mq-wrap"><div class="marquee" aria-label="Keahlian: Python, Go, MySQL Database, JavaScript">
   <div class="mq-track" aria-hidden="true"><div class="mq-group"><span>Python</span><svg class="i star"><use href="#spark"/></svg><span>Go</span><svg class="i star"><use href="#spark"/></svg><span>MySQL Database</span><svg class="i star"><use href="#spark"/></svg><span>JavaScript</span><svg class="i star"><use href="#spark"/></svg><span>Python</span><svg class="i star"><use href="#spark"/></svg><span>Go</span><svg class="i star"><use href="#spark"/></svg><span>MySQL Database</span><svg class="i star"><use href="#spark"/></svg><span>JavaScript</span><svg class="i star"><use href="#spark"/></svg><span>Python</span><svg class="i star"><use href="#spark"/></svg><span>Go</span><svg class="i star"><use href="#spark"/></svg><span>MySQL Database</span><svg class="i star"><use href="#spark"/></svg><span>JavaScript</span><svg class="i star"><use href="#spark"/></svg></div><div class="mq-group"><span>Python</span><svg class="i star"><use href="#spark"/></svg><span>Go</span><svg class="i star"><use href="#spark"/></svg><span>MySQL Database</span><svg class="i star"><use href="#spark"/></svg><span>JavaScript</span><svg class="i star"><use href="#spark"/></svg><span>Python</span><svg class="i star"><use href="#spark"/></svg><span>Go</span><svg class="i star"><use href="#spark"/></svg><span>MySQL Database</span><svg class="i star"><use href="#spark"/></svg><span>JavaScript</span><svg class="i star"><use href="#spark"/></svg><span>Python</span><svg class="i star"><use href="#spark"/></svg><span>Go</span><svg class="i star"><use href="#spark"/></svg><span>MySQL Database</span><svg class="i star"><use href="#spark"/></svg><span>JavaScript</span><svg class="i star"><use href="#spark"/></svg></div></div>
-</div>
+</div></div>
 
 <main>
   <section class="block" id="tentang">
     <div class="wrap">
-      <div class="head"><div><span class="eyebrow">Tentang</span><h2>Belajar lewat setiap proyek</h2></div></div>
+      <div class="head"><div><span class="eyebrow">Tentang</span><h2>Siap untuk tantangan baru</h2></div></div>
       <div class="about">
-        <p>Saya senang mengeksplorasi berbagai teknologi, framework, dan tools dalam pengembangan web untuk menciptakan aplikasi yang responsif, interaktif, fungsional, serta mudah digunakan. Saya juga terus mengembangkan kemampuan dalam pemrograman, problem solving, dan memahami proses pengembangan aplikasi secara menyeluruh.</p>
-        <p>Bagi saya, setiap proyek merupakan kesempatan untuk belajar, mengembangkan keterampilan, dan menghasilkan solusi digital yang bermanfaat. Saya selalu terbuka terhadap tantangan dan peluang baru untuk terus berkembang sebagai seorang Web Developer.</p>
+        <p>Saya senang mempelajari hal-hal baru, mengeksplorasi teknologi, dan mengembangkan solusi digital melalui pemrograman. Saya juga memiliki kemampuan problem solving, mampu bekerja secara individu maupun dalam tim, serta bersemangat untuk terus belajar dan berkembang.</p>
+        <p>Sebagai seorang fresh graduate, saya siap menghadapi tantangan baru, mengembangkan keterampilan, dan berkontribusi menciptakan aplikasi web yang responsif, interaktif, fungsional, serta memberikan pengalaman pengguna yang baik.</p>
       </div>
+    </div>
+  </section>
+
+  <section class="block" id="proyek" style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><div><span class="eyebrow">Proyek</span><h2>Karya yang pernah dibuat</h2></div></div>
+      <figure class="project">
+        <div class="device"><img src="assets/proyek-halaman-login-lepkom-gunadarma.webp" width="840" height="1600" loading="lazy" alt="Tampilan halaman login LepKom Universitas Gunadarma di layar HP, lengkap dengan kolom username, password, captcha, dan pesan validasi login"></div>
+        <figcaption>
+          <span class="yr">LepKom Universitas Gunadarma</span>
+          <h3>Halaman login</h3>
+          <p>Tampilan di HP dengan kolom username, password, dan captcha, serta pesan validasi saat data login tidak sesuai.</p>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
